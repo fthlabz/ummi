@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101713">
+<meta name="description" content="Ümmî — Kur’an okumayı sıfırdan öğrenmek için aşamalı harf ve hareke programı.">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>Ümmî — Kur’an Öğrenme</title>
+<style>
+:root{color-scheme:dark;--bg:#101713;--panel:#19231d;--panel2:#202d25;--line:#304136;--text:#f2f4ed;--muted:#aab6aa;--gold:#d6b875;--green:#9eb89c;--danger:#d98c82}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#29392d 0,transparent 42%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+button{font:inherit;color:inherit}.app{max-width:760px;margin:auto;padding:env(safe-area-inset-top) 18px calc(28px + env(safe-area-inset-bottom))}
+header{padding:24px 2px 18px;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:12px}.mark{width:46px;height:46px;border:1px solid #687c63;border-radius:15px;display:grid;place-items:center;color:var(--gold);font-size:27px}.brand h1{font-family:Georgia,serif;font-weight:500;letter-spacing:.4px;font-size:28px;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.eyebrow{font-size:11px;letter-spacing:1.6px;color:var(--gold);text-transform:uppercase}
+.hero{padding:23px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(140deg,#243329,#18221c);margin:8px 0 22px}.hero h2{font:500 26px/1.2 Georgia,serif;margin:8px 0}.hero p{color:#c0cabe;line-height:1.55;font-size:14px;margin:8px 0 18px}.progressline{height:6px;background:#344239;border-radius:9px;overflow:hidden}.progressline span{height:100%;display:block;background:var(--gold);width:0;transition:width .2s}.progressmeta{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:8px}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;margin:26px 2px 12px}.sectionhead h2{font-size:18px;font-weight:600;margin:0}.sectionhead small{color:var(--muted)}
+.stages{display:grid;gap:10px}.stage{width:100%;text-align:left;border:1px solid var(--line);border-radius:17px;background:var(--panel);padding:16px;display:flex;align-items:center;gap:14px;cursor:pointer}.stage:active,.primary:active,.letter:active{transform:scale(.99)}.stage.current{border-color:#9b8757;background:#222c23}.stage.locked{opacity:.58}.num{width:38px;height:38px;border-radius:12px;background:var(--panel2);display:grid;place-items:center;color:var(--gold);font-weight:650;flex:none}.stagecopy{flex:1;min-width:0}.stagecopy strong{display:block;font-size:15px}.stagecopy span{display:block;color:var(--muted);font-size:12px;margin-top:4px;line-height:1.4}.stageend{color:var(--muted);font-size:18px}
+.view{display:none}.view.active{display:block}.back{border:0;background:none;color:var(--gold);padding:10px 0;cursor:pointer}.lessonhead{padding:10px 0 18px}.lessonhead h2{font:500 27px Georgia,serif;margin:7px 0}.lessonhead p{color:var(--muted);font-size:14px;line-height:1.5;margin:0}
+.notice{border:1px solid #47563f;background:#202c22;color:#cbd7c5;border-radius:14px;padding:13px;font-size:13px;line-height:1.5;margin:12px 0 18px}
+.letters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.letter{background:var(--panel);border:1px solid var(--line);border-radius:17px;min-height:124px;padding:12px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;cursor:pointer;position:relative}.letter.done{border-color:#718c6c;background:#202e24}.glyph{font-family:"Noto Naskh Arabic","Amiri","Geeza Pro",serif;font-size:43px;line-height:1.35;color:#f2dfb0;direction:rtl}.letter .name{font-size:13px;font-weight:600}.letter .hint{font-size:10px;color:var(--muted)}.check{position:absolute;top:7px;right:8px;color:var(--green);font-size:12px}
+.controls{display:flex;gap:10px;margin:18px 0}.primary,.secondary{border-radius:14px;padding:13px 16px;border:1px solid var(--line);cursor:pointer}.primary{background:var(--gold);color:#1b211a;border-color:var(--gold);font-weight:700;flex:1}.secondary{background:var(--panel);color:var(--text)}
+.practicecard{border:1px solid var(--line);background:var(--panel);border-radius:22px;padding:24px;text-align:center;margin:16px 0}.practiceglyph{font:76px/1.5 "Noto Naskh Arabic","Amiri","Geeza Pro",serif;color:#f2dfb0;direction:rtl}.practicename{font-size:18px;font-weight:650}.practicehint{font-size:13px;color:var(--muted);margin-top:6px}
+.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.choice{padding:14px;border-radius:13px;background:var(--panel2);border:1px solid var(--line);cursor:pointer}.choice.correct{border-color:#8eaf86;background:#263b2b}.choice.wrong{border-color:var(--danger)}
+footer{color:#778479;text-align:center;font-size:11px;padding:28px 0 8px}
+@media(min-width:560px){.letters{grid-template-columns:repeat(4,minmax(0,1fr))}.hero{padding:28px}.app{padding-left:24px;padding-right:24px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="mark">ا</div><div><h1>Ümmî</h1><p>Kur’an okumayı sıfırdan öğren</p></div></div><span class="eyebrow">ADIM ADIM</span></header>
+<main id="homeView" class="view active">
+<section class="hero"><div class="eyebrow">BAŞLANGIÇTAN İTİBAREN</div><h2>Her harf, sağlam bir başlangıç.</h2><p>Önce bütün harfleri tanı. Sonra bütün harfleri harekeleriyle öğren. Her aşama tamamlanmadan sonraki aşamaya geçme.</p><div class="progressline"><span id="overallBar"></span></div><div class="progressmeta"><span>Genel ilerleme</span><span id="overallText">0 / 8 aşama</span></div></section>
+<div class="sectionhead"><h2>Öğrenme sırası</h2><small>Yöntemin sırasını koru</small></div>
+<div class="stages" id="stageList"></div>
+</main>
+<section id="lessonView" class="view">
+<button class="back" id="backHome">← Ana sayfa</button>
+<div class="lessonhead"><div class="eyebrow" id="lessonEyebrow">1. AŞAMA</div><h2 id="lessonTitle"></h2><p id="lessonDesc"></p></div>
+<div class="notice" id="lessonNotice"></div>
+<div id="lessonContent"></div>
+<div class="controls"><button class="secondary" id="practiceBtn">Kendimi dene</button><button class="primary" id="completeBtn">Bu aşamayı tamamla</button></div>
+</section>
+<section id="practiceView" class="view">
+<button class="back" id="backLesson">← Derse dön</button>
+<div class="lessonhead"><div class="eyebrow">ALIŞTIRMA</div><h2 id="practiceTitle">Harfleri tanı</h2><p id="practiceDesc">Gördüğün harfin adını seç.</p></div>
+<div class="practicecard"><div class="practiceglyph" id="questionGlyph">ب</div><div class="practicename" id="questionName"></div><div class="practicehint" id="questionHint"></div></div>
+<div class="choices" id="choiceList"></div>
+<div class="controls"><button class="secondary" id="nextQuestion">Sonraki soru</button></div><p id="feedback" aria-live="polite" style="color:var(--muted);text-align:center;font-size:13px"></p>
+</section>
+<footer>Ümmî · Sıfırdan Kur’an okumayı öğrenme programı</footer>
+</div>
+<script>
+const letters=[
+["ا","Elif","elif"],["ب","Be","be"],["ت","Te","te"],["ث","Se","se"],["ج","Cim","cim"],["ح","Ha","ha"],["خ","Hı","hı"],["د","Dal","dal"],["ذ","Zel","zel"],["ر","Ra","ra"],["ز","Ze","ze"],["س","Sin","sin"],["ش","Şın","şın"],["ص","Sad","sad"],["ض","Dad","dad"],["ط","Tı","tı"],["ظ","Zı","zı"],["ع","Ayın","ayın"],["غ","Gayın","gayın"],["ف","Fe","fe"],["ق","Kaf","kaf"],["ل","Lam","lam"],["م","Mim","mim"],["ن","Nun","nun"],["و","Vav","vav"],["ه","He","he"],["لا","Lamelif","lamelif"],["ي","Ye","ye"]
+];
+const stages=[
+{title:"Bütün harfler",desc:"Harfleri sırayla tanı ve Türkçe adlarını öğren.",notice:"Bu ilk aşamada yalnızca harfler ve adları var. Henüz hareke çalışması yok. Bütün harfleri aynı aşamada tanıyacağız.",kind:"letters"},
+{title:"Bütün harflerde e – i – ü",desc:"Önce tüm harfler, sonra tüm harflerin harekeli okunuşları.",notice:"Üstün, esre ve ötreyi aynı sırayla bütün harflere uygula. Bu programdaki başlangıç okunuşları e, i ve ü şeklindedir.",kind:"vowels"},
+{title:"Harflerin farklı yazılışları",desc:"Harflerin başta, ortada ve sonda aldığı şekiller.",notice:"Bu aşama, harfleri tanıma ve harekelerden sonra açılır. İçerik cüzün tertibine göre eklenecek.",kind:"later"},
+{title:"Uzatmalar (med)",desc:"Uzun okunuşları ve med harflerini tanı.",notice:"Önceki aşamalar tamamlanınca çalışılır. Örnekler ve alıştırmalar cüz sırasına göre eklenecek.",kind:"later"},
+{title:"İki üstün, iki esre, iki ötre",desc:"Tenvin işaretlerini ve okunuşlarını öğren.",notice:"Tenvin çalışması, bütün harflerin temel hareke aşamasından sonra gelir.",kind:"later"},
+{title:"Birleştirmeler (terkip)",desc:"Harfleri hece ve terkipler hâlinde birleştir.",notice:"Örnekler cüzdeki sıraya göre düzenlenecek; bu aşama önceki derslerin yerine geçmez.",kind:"later"},
+{title:"Cezm",desc:"Cezm işaretini ve harflerin birleşimini öğren.",notice:"Cezm dersi, önceki aşamalar tamamlandığında açılır.",kind:"later"},
+{title:"Şedde",desc:"Şeddeli harfleri doğru okumayı öğren.",notice:"Şedde ve devamındaki cüz konuları, öğretim tertibi korunarak eklenecek.",kind:"later"}
+];
+const KEY="ummi-progress-v1";let progress=loadProgress(),activeStage=0,questionIndex=0,practiceMode="letters";
+function loadProgress(){try{return JSON.parse(localStorage.getItem(KEY))||{done:[],letters:[]}}catch{return{done:[],letters:[]}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(progress));renderHome()}
+function show(id){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));document.getElementById(id).classList.add("active");window.scrollTo(0,0)}
+function renderHome(){const list=document.getElementById("stageList");list.innerHTML="";stages.forEach((s,i)=>{const unlocked=i===0||progress.done.includes(i-1),done=progress.done.includes(i);const b=document.createElement("button");b.className="stage"+(i===0&&!done?" current":"")+(unlocked?"":" locked");b.disabled=!unlocked;b.innerHTML='<span class="num">'+(done?"✓":String(i+1).padStart(2,"0"))+'</span><span class="stagecopy"><strong>'+s.title+'</strong><span>'+s.desc+'</span></span><span class="stageend">'+(done?"✓":unlocked?"›":"🔒")+'</span>';b.addEventListener("click",()=>openStage(i));list.appendChild(b)});document.getElementById("overallText").textContent=progress.done.length+" / "+stages.length+" aşama";document.getElementById("overallBar").style.width=(progress.done.length/stages.length*100)+"%"}
+function openStage(i){activeStage=i;const s=stages[i];document.getElementById("lessonEyebrow").textContent=(i+1)+". AŞAMA";document.getElementById("lessonTitle").textContent=s.title;document.getElementById("lessonDesc").textContent=s.desc;document.getElementById("lessonNotice").textContent=s.notice;document.getElementById("completeBtn").textContent=progress.done.includes(i)?"Tamamlandı ✓":"Bu aşamayı tamamla";document.getElementById("completeBtn").disabled=progress.done.includes(i);document.getElementById("lessonContent").innerHTML="";if(s.kind==="letters")renderLetters();else if(s.kind==="vowels")renderVowels();else document.getElementById("lessonContent").innerHTML='<div class="notice">Bu dersin içeriği, paylaşılan cüz tertibine sadık kalınarak hazırlanacak. Şimdilik bu aşamayı tamamlanmış sayamazsın.</div>';document.getElementById("practiceBtn").style.display=s.kind==="later"?"none":"block";document.getElementById("completeBtn").style.display=s.kind==="later"?"none":"block";show("lessonView")}
+function renderLetters(){const grid=document.createElement("div");grid.className="letters";letters.forEach(([g,n],i)=>{const b=document.createElement("button");const done=progress.letters.includes(i);b.className="letter"+(done?" done":"");b.innerHTML='<span class="check">'+(done?"✓":"")+'</span><span class="glyph">'+g+'</span><span class="name">'+n+'</span><span class="hint">'+(i+1)+". harf</span>";b.addEventListener("click",()=>{if(progress.letters.includes(i))progress.letters=progress.letters.filter(x=>x!==i);else progress.letters.push(i);save();renderLetters()});grid.appendChild(b)});document.getElementById("lessonContent").appendChild(grid);const p=document.createElement("p");p.style.cssText="color:var(--muted);font-size:12px;text-align:center;margin-top:14px";p.textContent=progress.letters.length+" / "+letters.length+" harfi tanıdım";document.getElementById("lessonContent").appendChild(p)}
+function renderVowels(){const grid=document.createElement("div");grid.className="letters";letters.forEach(([g,n],i)=>{const b=document.createElement("div");b.className="letter";b.style.cursor="default";b.innerHTML='<span class="glyph">'+g+'َ</span><span class="name">'+n+' – e</span><span class="glyph" style="font-size:35px">'+g+'ِ</span><span class="name">'+n+' – i</span><span class="glyph" style="font-size:35px">'+g+'ُ</span><span class="name">'+n+' – ü</span>';grid.appendChild(b)});document.getElementById("lessonContent").appendChild(grid)}
+function startPractice(){practiceMode=activeStage===0?"letters":"vowels";questionIndex=0;document.getElementById("practiceTitle").textContent=practiceMode==="letters"?"Harfleri tanı":"Harekeyi tanı";document.getElementById("practiceDesc").textContent=practiceMode==="letters"?"Gördüğün harfin adını seç.":"Harekenin okunuşunu seç.";show("practiceView");nextQuestion()}
+function nextQuestion(){const item=letters[Math.floor(Math.random()*letters.length)];const marks=practiceMode==="letters"?[""]:["َ","ِ","ُ"];const mark=marks[Math.floor(Math.random()*marks.length)];document.getElementById("questionGlyph").textContent=item[0]+mark;document.getElementById("questionName").textContent="";document.getElementById("questionHint").textContent="";document.getElementById("feedback").textContent="";const correct=practiceMode==="letters"?item[1]:({ "َ":"e","ِ":"i","ُ":"ü"}[mark]);const opts=practiceMode==="letters"?[correct,...letters.filter(x=>x[1]!==correct).sort(()=>Math.random()-.5).slice(0,3).map(x=>x[1])]:[correct,...["e","i","ü"].filter(x=>x!==correct)];opts.sort(()=>Math.random()-.5);const box=document.getElementById("choiceList");box.innerHTML="";opts.forEach(o=>{const b=document.createElement("button");b.className="choice";b.textContent=o;b.addEventListener("click",()=>{box.querySelectorAll("button").forEach(x=>x.disabled=true);if(o===correct){b.classList.add("correct");document.getElementById("feedback").textContent="Doğru. Güzel ilerliyorsun."}else{b.classList.add("wrong");document.getElementById("feedback").textContent="Doğru cevap: "+correct}});box.appendChild(b)})}
+document.getElementById("backHome").onclick=()=>show("homeView");document.getElementById("backLesson").onclick=()=>show("lessonView");document.getElementById("practiceBtn").onclick=startPractice;document.getElementById("nextQuestion").onclick=nextQuestion;document.getElementById("completeBtn").onclick=()=>{if(activeStage===0&&progress.letters.length<letters.length){alert("Önce 28 harfin tamamını tanıdığını işaretle.");return}progress.done.push(activeStage);progress.done=[...new Set(progress.done)];save();openStage(activeStage)};renderHome();
+if("serviceWorker"in navigator&&location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
+</script>
+</body></html>
