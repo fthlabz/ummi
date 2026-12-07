@@ -1,0 +1,12 @@
+{
+  "name": "Ümmî — Kur’an Öğrenme",
+  "short_name": "Ümmî",
+  "description": "Kur’an okumayı sıfırdan öğrenme programı",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101713",
+  "theme_color": "#101713",
+  "icons": []
+}
