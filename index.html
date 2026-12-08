@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#101713">
-<meta name="description" content="Ümmî — Kur’an okumayı sıfırdan öğrenmek için aşamalı harf ve hareke programı.">
+<meta name="description" content="Ümmî — Kur’an harflerini ve harekeli yazılışlarını öğrenme programı.">
 <link rel="manifest" href="./manifest.webmanifest">
 <title>Ümmî — Kur’an Öğrenme</title>
 <style>
@@ -29,7 +29,7 @@ footer{color:#000;text-align:center;font-size:11px;padding:28px 0 8px}\nhtml:has
 <div class="app">
 <header><div class="brand"><div class="mark">ا</div><div><h1>Ümmî</h1><p>Kur’an okumayı sıfırdan öğren</p></div></div><span class="eyebrow">ADIM ADIM</span></header>
 <main id="homeView" class="view active">
-<section class="hero"><div class="eyebrow">BAŞLANGIÇTAN İTİBAREN</div><h2>Her harf, sağlam bir başlangıç.</h2><p>Önce bütün harfleri tanı. Sonra bütün harfleri harekeleriyle öğren. Her aşama tamamlanmadan sonraki aşamaya geçme.</p><div class="progressline"><span id="overallBar"></span></div><div class="progressmeta"><span>Genel ilerleme</span><span id="overallText">0 / 8 aşama</span></div></section>
+<section class="hero"><div class="eyebrow">BAŞLANGIÇTAN İTİBAREN</div><h2>Her harf, sağlam bir başlangıç.</h2><p>Önce harfleri tanı. Sonra her harfin başta, ortada ve sonda harekeli yazılışını öğren.</p><div class="progressline"><span id="overallBar"></span></div><div class="progressmeta"><span>Genel ilerleme</span><span id="overallText">0 / 8 aşama</span></div></section>
 <div class="sectionhead"><h2>Öğrenme sırası</h2><small>Yöntemin sırasını koru</small></div>
 <div class="stages" id="stageList"></div>
 </main>
@@ -55,14 +55,14 @@ const letters=[
 ];
 const stages=[
 {title:"Harfleri tanıma",desc:"",notice:"",kind:"letters"},
-{title:"Harekeleri tanıma",desc:"",notice:"",kind:"harakat"}
+{title:"Harflerin harekeli yazılışı",desc:"",notice:"",kind:"forms"}
 ]
 const KEY="ummi-progress-v2";let progress=loadProgress(),activeStage=0,questionIndex=0,practiceMode="letters";
 function loadProgress(){try{return JSON.parse(localStorage.getItem(KEY))||{done:[],letters:[],letterIndex:0,vowelIndex:0}}catch{return{done:[],letters:[],letterIndex:0,vowelIndex:0}}}
 function save(){localStorage.setItem(KEY,JSON.stringify(progress));renderHome()}
-function show(id){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));document.getElementById(id).classList.add("active");document.body.classList.toggle("learning-only",id==="lessonView"&&(activeStage===0||stages[activeStage]?.kind==="harakat"));window.scrollTo(0,0)}
+function show(id){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));document.getElementById(id).classList.add("active");document.body.classList.toggle("learning-only",id==="lessonView"&&(activeStage===0||stages[activeStage]?.kind==="forms"));window.scrollTo(0,0)}
 function renderHome(){const i=stages.findIndex((x,n)=>!progress.done.includes(n));const current=i<0?stages.length-1:i;const list=document.getElementById("stageList");list.innerHTML="";stages.forEach((stage,n)=>{const b=document.createElement("button");b.className="stage"+(n===current?" current":"")+(n>current?" locked":"");b.disabled=false;b.innerHTML='<span class="num">'+(n+1)+'</span><span class="stagecopy"><strong>'+stage.title+'</strong></span><span class="stageend">'+(progress.done.includes(n)?"✓":n===current?"›":"")+'</span>';b.addEventListener("click",()=>openStage(n));list.appendChild(b)});document.querySelector(".sectionhead h2").textContent="Dersler";document.querySelector(".sectionhead small").textContent="";document.querySelector(".hero").style.display="none";document.querySelector("header .eyebrow").style.display="none";document.getElementById("overallText").textContent=progress.done.length+" / "+stages.length;document.getElementById("overallBar").style.width=(progress.done.length/stages.length*100)+"%"}
-function openStage(i,addHistory=true){activeStage=i;const s=stages[i];if(addHistory)history.pushState({lesson:true},"","#ders");document.body.classList.toggle("learning-only",i===0||s.kind==="harakat");document.body.classList.toggle("harakat-scroll",s.kind==="harakat");document.getElementById("lessonEyebrow").textContent="";document.getElementById("lessonTitle").textContent="";document.getElementById("lessonDesc").textContent="";document.getElementById("lessonNotice").textContent="";document.getElementById("lessonNotice").style.display=i===0?"none":"";document.querySelector("#lessonView .back").style.display="none";document.querySelector("#lessonView .lessonhead").style.display="none";document.getElementById("completeBtn").textContent=progress.done.includes(i)?"Tamamlandı ✓":"Bu aşamayı tamamla";document.getElementById("completeBtn").disabled=progress.done.includes(i);document.getElementById("lessonContent").innerHTML="";if(s.kind==="letters")renderLetters();else if(s.kind==="harakat")renderHarakat();else if(s.kind==="vowels")renderVowels();else if(s.kind==="combine")renderCombine();else document.getElementById("lessonContent").innerHTML='<div class="notice">Bu dersin ayrıntılı örnekleri, paylaşılan cüzün sayfa sırası esas alınarak eklenecek.</div>';document.getElementById("practiceBtn").style.display=(s.kind==="later"||s.kind==="combine"||s.kind==="letters"||s.kind==="vowels"||s.kind==="harakat")?"none":"block";document.getElementById("completeBtn").style.display=(s.kind==="later"||s.kind==="letters"||s.kind==="vowels"||s.kind==="harakat")?"none":"block";show("lessonView")}
+function openStage(i,addHistory=true){activeStage=i;const s=stages[i];if(addHistory)history.pushState({lesson:true},"","#ders");document.body.classList.toggle("learning-only",i===0||s.kind==="forms");document.body.classList.remove("harakat-scroll");document.getElementById("lessonEyebrow").textContent="";document.getElementById("lessonTitle").textContent="";document.getElementById("lessonDesc").textContent="";document.getElementById("lessonNotice").textContent="";document.getElementById("lessonNotice").style.display=i===0?"none":"";document.querySelector("#lessonView .back").style.display="none";document.querySelector("#lessonView .lessonhead").style.display="none";document.getElementById("completeBtn").textContent=progress.done.includes(i)?"Tamamlandı ✓":"Bu aşamayı tamamla";document.getElementById("completeBtn").disabled=progress.done.includes(i);document.getElementById("lessonContent").innerHTML="";if(s.kind==="letters")renderLetters();else if(s.kind==="forms")renderForms();else if(s.kind==="vowels")renderVowels();else if(s.kind==="combine")renderCombine();else document.getElementById("lessonContent").innerHTML='<div class="notice">Bu dersin ayrıntılı örnekleri, paylaşılan cüzün sayfa sırası esas alınarak eklenecek.</div>';document.getElementById("practiceBtn").style.display=(s.kind==="later"||s.kind==="combine"||s.kind==="letters"||s.kind==="vowels"||s.kind==="forms")?"none":"block";document.getElementById("completeBtn").style.display=(s.kind==="later"||s.kind==="letters"||s.kind==="vowels"||s.kind==="forms")?"none":"block";show("lessonView")}
 let speechRun=0;function speakArabic(g){if(!("speechSynthesis" in window))return;const run=++speechRun;window.speechSynthesis.cancel();const word=g==="ل"?"لَامْ":g==="لا"?"لَامْ أَلِفْ":(arabicLetterNames[g]||g);const u=new SpeechSynthesisUtterance(word);u.lang="ar-SA";u.rate=0.42;u.pitch=0.9;const v=window.speechSynthesis.getVoices().find(x=>/^ar([_-]|$)/i.test(x.lang));if(v)u.voice=v;u.onend=()=>{if(run!==speechRun)return};window.speechSynthesis.speak(u)}
 const arabicLetterNames={"ا":"أَلِف","ب":"بَاء","ت":"تَاء","ث":"ثَاء","ج":"جِيم","ح":"حَاء","خ":"خَاء","د":"دَال","ذ":"ذَال","ر":"رَاء","ز":"زَاي","س":"سِين","ش":"شِين","ص":"صَاد","ض":"ضَاد","ط":"طَاء","ظ":"ظَاء","ع":"عَيْن","غ":"غَيْن","ف":"فَاء","ق":"قَاف","ل":"لَام","م":"مِيم","ن":"نُون","و":"وَاو","ه":"هَاء","لا":"لَام أَلِف","ي":"يَاء"};
 const harakat=[
@@ -77,62 +77,54 @@ const harakat=[
 {glyph:"ٍ",name:"İki esre",audio:"إِنْ"},
 {glyph:"ِ",name:"Esre",audio:"إِ"}
 ];
-function renderHarakat(){
-  const data=[
-    {mark:"َ",sound:"اَ",position:"above"},
-    {mark:"ِ",sound:"اِ",position:"below"},
-    {mark:"ُ",sound:"اُ",position:"above"},
-    {mark:"ً",sound:"اَنْ",position:"above"},
-    {mark:"ٍ",sound:"اِنْ",position:"below"},
-    {mark:"ٌ",sound:"üüüü",language:"tr-TR",position:"above"},
-    {mark:"ْ",sound:"اَبْ",position:"above"},
-    {mark:"ّ",sound:"اَبَّ",position:"above"},
-    {mark:"ٓ",sound:"eeee",language:"tr-TR",position:"above",kind:"med"},
-    {mark:"ۦ",sound:"iiiii",language:"tr-TR",position:"below",kind:"med"},
-    {mark:"ا",sound:"eeee",language:"tr-TR",kind:"letter"},
-    {mark:"ي",sound:"iiiii",language:"tr-TR",kind:"letter"},
-    {mark:"و",sound:"üüüü",language:"tr-TR",kind:"letter"}
+function renderForms(){
+  const idx=Math.min(progress.formsIndex??0,letters.length-1);
+  const [g]=letters[idx];
+  const marks=["َ","ِ","ُ"];
+  const markNames=["Üstün","Esre","Ötre"];
+  const joining=["ا","د","ذ","ر","ز","و","لا"].includes(g);
+  const positions=[
+    {name:"Başta",form:g},
+    {name:"Ortada",form:joining?"ـ"+g:"ـ"+g+"ـ"},
+    {name:"Sonda",form:"ـ"+g}
   ];
   const page=document.createElement("div");
-  page.className="harakat-page";
-  page.style.cssText="width:100%;min-height:100dvh;background:#fff;color:#000;padding:12px 12px calc(50px + env(safe-area-inset-bottom));box-sizing:border-box;overflow:visible";
-  const heading=document.createElement("div");
-  heading.textContent="Harekeleri Tanıma";
-  heading.style.cssText="font:700 23px/1.2 Arial,sans-serif;text-align:center;margin:3px 0 14px";
-  const grid=document.createElement("div");
-  grid.style.cssText="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));direction:rtl;grid-auto-flow:row;gap:12px;align-items:stretch";
-  function speak(value,language){
-    if(!("speechSynthesis" in window))return;
-    window.speechSynthesis.cancel();
-    const utterance=new SpeechSynthesisUtterance(value);
-    utterance.lang=language||"ar-SA";
-    utterance.rate=language==="tr-TR"?.72:.48;
-    utterance.pitch=.95;
-    const voice=window.speechSynthesis.getVoices().find(v=>language==="tr-TR"?/^tr([_-]|$)/i.test(v.lang):/^ar([_-]|$)/i.test(v.lang));
-    if(voice)utterance.voice=voice;
-    window.speechSynthesis.speak(utterance);
-  }
-  data.forEach(item=>{
-    const card=document.createElement("button");
-    card.type="button";
-    card.setAttribute("aria-label",item.kind==="letter"?"Med harfini dinle":item.kind==="med"?"Med sesini dinle":"Harekeyi dinle");
-    card.style.cssText="direction:rtl;appearance:none;-webkit-appearance:none;display:flex;position:relative;min-width:0;height:150px;overflow:hidden;border:1.5px solid #222;border-radius:13px;background:#fff;color:#000;padding:6px;align-items:center;justify-content:center;box-sizing:border-box;cursor:pointer;touch-action:manipulation";
-    const stage=document.createElement("div");
-    stage.style.cssText="position:relative;width:100%;height:132px;min-width:0;display:block;overflow:hidden";
-    const rule=document.createElement("div");
-    rule.style.cssText="position:absolute;left:7%;right:7%;top:50%;height:2px;background:#222;transform:translateY(-50%)";
-    const mark=document.createElement("span");
-    mark.textContent=item.mark;
-    const isLetter=item.kind==="letter";
-    const top=isLetter?"50%":item.position==="below"?"57%":"43%";
-    mark.style.cssText="position:absolute;left:50%;top:"+top+";transform:translate(-50%,-50%);display:block;max-width:100%;box-sizing:border-box;overflow:hidden;color:#000;font:"+(isLetter?"76px/1":item.kind==="med"?"66px/1":"64px/1")+" 'Noto Naskh Arabic','Amiri','Geeza Pro',serif;direction:rtl;text-align:center;white-space:nowrap;pointer-events:none;line-height:1";
-    stage.append(rule,mark);
-    card.appendChild(stage);
-    card.addEventListener("click",()=>speak(item.sound,item.language));
-    grid.appendChild(card);
+  page.style.cssText="width:100%;height:100dvh;min-height:100dvh;background:#fff;color:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 14px calc(20px + env(safe-area-inset-bottom));box-sizing:border-box;overflow:hidden";
+  const letter=document.createElement("div");
+  letter.textContent=g;
+  letter.style.cssText="font:clamp(76px,22vw,116px)/1.2 'Noto Naskh Arabic','Amiri','Geeza Pro',serif;color:#000;margin:0 0 12px";
+  const rows=document.createElement("div");
+  rows.style.cssText="width:100%;max-width:520px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;direction:rtl";
+  positions.forEach(pos=>{
+    const col=document.createElement("div");
+    col.style.cssText="min-width:0;border:1px solid #bbb;border-radius:12px;padding:9px 3px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#fff";
+    const label=document.createElement("div");
+    label.textContent=pos.name;
+    label.style.cssText="font:600 13px system-ui;color:#222";
+    col.appendChild(label);
+    marks.forEach((mark,i)=>{
+      const sample=document.createElement("div");
+      sample.textContent=pos.form+mark;
+      sample.dir="rtl";
+      sample.style.cssText="font:clamp(30px,9vw,45px)/1.5 'Noto Naskh Arabic','Amiri','Geeza Pro',serif;color:#000;white-space:nowrap";
+      sample.setAttribute("aria-label",pos.name+" "+markNames[i]);
+      col.appendChild(sample);
+    });
+    rows.appendChild(col);
   });
-  page.append(heading,grid);
+  page.append(letter,rows);
   document.getElementById("lessonContent").appendChild(page);
+  let sx=0,sy=0;
+  page.addEventListener("touchstart",e=>{sx=e.changedTouches[0].clientX;sy=e.changedTouches[0].clientY},{passive:true});
+  page.addEventListener("touchend",e=>{
+    const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+    if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.15){
+      const next=idx+(dx<0?1:-1);
+      if(next<0)return;
+      if(next>=letters.length){progress.formsIndex=0;localStorage.setItem(KEY,JSON.stringify(progress));return}
+      progress.formsIndex=next;localStorage.setItem(KEY,JSON.stringify(progress));openStage(1,false);
+    }
+  },{passive:true});
 }
 function renderLetters(){const idx=Math.min(progress.letterIndex??0,letters.length-1);const [g]=letters[idx];const card=document.createElement("button");card.type="button";card.className="practicecard";card.style.cssText="width:100%;height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:80vh;border:0;background:#fff;display:grid;place-items:center;margin:0;padding:0;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none";card.setAttribute("aria-label","Arabic letter");card.innerHTML='<div class="practiceglyph" dir="rtl">'+g+'</div>';card.onclick=()=>speakArabic(g);document.getElementById("lessonContent").appendChild(card);let startX=0,startY=0;card.addEventListener("touchstart",e=>{startX=e.changedTouches[0].clientX;startY=e.changedTouches[0].clientY},{passive:true});card.addEventListener("touchmove",e=>{e.preventDefault()},{passive:false});card.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.15){if(dx<0)moveLetter(1);else moveLetter(-1)}},{passive:true});}
 function moveLetter(step){const idx=Math.min(progress.letterIndex??0,letters.length-1),next=idx+step;if(next<0)return;if(next>=letters.length){progress.done=[...new Set([...progress.done,0])];progress.letterIndex=0;save();history.back();return}progress.letterIndex=next;localStorage.setItem(KEY,JSON.stringify(progress));openStage(0,false)}
