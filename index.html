@@ -66,20 +66,31 @@ function openStage(i,addHistory=true){activeStage=i;if(addHistory)history.pushSt
 let speechRun=0;function speakArabic(g){if(!("speechSynthesis" in window))return;const run=++speechRun;window.speechSynthesis.cancel();const word=g==="ل"?"لَامْ":g==="لا"?"لَامْ أَلِفْ":(arabicLetterNames[g]||g);const u=new SpeechSynthesisUtterance(word);u.lang="ar-SA";u.rate=0.42;u.pitch=0.9;const v=window.speechSynthesis.getVoices().find(x=>/^ar([_-]|$)/i.test(x.lang));if(v)u.voice=v;u.onend=()=>{if(run!==speechRun)return};window.speechSynthesis.speak(u)}
 const arabicLetterNames={"ا":"أَلِف","ب":"بَاء","ت":"تَاء","ث":"ثَاء","ج":"جِيم","ح":"حَاء","خ":"خَاء","د":"دَال","ذ":"ذَال","ر":"رَاء","ز":"زَاي","س":"سِين","ش":"شِين","ص":"صَاد","ض":"ضَاد","ط":"طَاء","ظ":"ظَاء","ع":"عَيْن","غ":"غَيْن","ف":"فَاء","ق":"قَاف","ل":"لَام","م":"مِيم","ن":"نُون","و":"وَاو","ه":"هَاء","لا":"لَام أَلِف","ي":"يَاء"};
 const harakat=[
-{glyph:"َ",name:"Üstün"},
-{glyph:"ِ",name:"Esre"},
-{glyph:"ُ",name:"Ötre"},
-{glyph:"ً",name:"İki üstün"},
-{glyph:"ٍ",name:"İki esre"},
-{glyph:"ٌ",name:"İki ötre"}
+{glyph:"َ",name:"Üstün",audio:"فَتْحَة",position:"above"},
+{glyph:"ِ",name:"Esre",audio:"كَسْرَة",position:"below"},
+{glyph:"ُ",name:"Ötre",audio:"ضَمَّة",position:"above"},
+{glyph:"ً",name:"İki üstün",audio:"فَتْحَتَانِ",position:"above"},
+{glyph:"ٍ",name:"İki esre",audio:"كَسْرَتَانِ",position:"below"},
+{glyph:"ٌ",name:"İki ötre",audio:"ضَمَّتَانِ",position:"above"},
+{glyph:"ْ",name:"Cezm",audio:"سُكُون",position:"above"},
+{glyph:"ّ",name:"Şedde",audio:"شَدَّة",position:"above"},
+{glyph:"ٓ",name:"Med",audio:"مَدّ",position:"above"},
+{glyph:"ـ",name:"Med harfleri",audio:"حُرُوفُ الْمَدّ",position:"line"}
 ];
 function renderHarakat(){
 const idx=Math.min(progress.harakatIndex??0,harakat.length-1);
 const item=harakat[idx];
-const card=document.createElement("div");
+const card=document.createElement("button");
+card.type="button";
 card.className="practicecard";
-card.style.cssText="width:100%;height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:80vh;border:0;background:#fff;display:grid;place-items:center;margin:0;padding:0;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none";
-card.innerHTML='<div class="practiceglyph" dir="rtl" style="font-size:clamp(100px,30vw,190px)">'+item.glyph+'</div>';
+card.style.cssText="width:100%;height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:80vh;border:0;background:#fff;display:grid;place-items:center;margin:0;padding:0;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none;position:relative";
+card.setAttribute("aria-label","Hareke");
+const mark=item.position==="line"?"":'<span style="position:absolute;left:50%;transform:translateX(-50%);font-family:serif;font-size:clamp(90px,26vw,160px);line-height:1">'+item.glyph+'</span>';
+card.innerHTML='<div style="width:min(68vw,270px);height:190px;position:relative;display:flex;align-items:center;justify-content:center"><div style="width:100%;height:3px;background:#111;position:absolute;top:50%;transform:translateY(-50%)"></div>'+mark+'</div>';
+if(item.position==="above")card.querySelector("span").style.bottom="calc(50% + 3px)";
+if(item.position==="below")card.querySelector("span").style.top="calc(50% + 3px)";
+if(item.position==="line")card.querySelector("div").style.width="min(68vw,270px)";
+card.onclick=()=>speakArabic(item.audio);
 document.getElementById("lessonContent").appendChild(card);
 let startX=0,startY=0;
 card.addEventListener("touchstart",e=>{startX=e.changedTouches[0].clientX;startY=e.changedTouches[0].clientY},{passive:true});
@@ -92,6 +103,7 @@ if(next<0)return;
 if(next>=harakat.length){progress.done=[...new Set([...progress.done,1])];progress.harakatIndex=0;localStorage.setItem(KEY,JSON.stringify(progress));history.back();return}
 progress.harakatIndex=next;localStorage.setItem(KEY,JSON.stringify(progress));openStage(1,false)
 }
+
 function renderLetters(){const idx=Math.min(progress.letterIndex??0,letters.length-1);const [g]=letters[idx];const card=document.createElement("button");card.type="button";card.className="practicecard";card.style.cssText="width:100%;height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:80vh;border:0;background:#fff;display:grid;place-items:center;margin:0;padding:0;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none";card.setAttribute("aria-label","Arabic letter");card.innerHTML='<div class="practiceglyph" dir="rtl">'+g+'</div>';card.onclick=()=>speakArabic(g);document.getElementById("lessonContent").appendChild(card);let startX=0,startY=0;card.addEventListener("touchstart",e=>{startX=e.changedTouches[0].clientX;startY=e.changedTouches[0].clientY},{passive:true});card.addEventListener("touchmove",e=>{e.preventDefault()},{passive:false});card.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.15){if(dx<0)moveLetter(1);else moveLetter(-1)}},{passive:true});}
 function moveLetter(step){const idx=Math.min(progress.letterIndex??0,letters.length-1),next=idx+step;if(next<0)return;if(next>=letters.length){progress.done=[...new Set([...progress.done,0])];progress.letterIndex=0;save();history.back();return}progress.letterIndex=next;localStorage.setItem(KEY,JSON.stringify(progress));openStage(0,false)}
 function renderVowels(){const idx=Math.min(progress.vowelIndex??0,letters.length-1);const [g]=letters[idx];const card=document.createElement("button");card.type="button";card.className="practicecard";card.style.cssText="width:100%;height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:80vh;border:0;background:#fff;display:grid;place-items:center;margin:0;padding:0;touch-action:manipulation";card.innerHTML='<div class="practiceglyph" dir="rtl" style="font-size:clamp(76px,24vw,150px)">'+g+'َ　'+g+'ِ　'+g+'ُ</div>';card.onclick=()=>{if(!("speechSynthesis"in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(g+"َ، "+g+"ِ، "+g+"ُ");u.lang="ar-SA";u.rate=0.48;window.speechSynthesis.speak(u)};document.getElementById("lessonContent").appendChild(card);let sx=0,sy=0;card.addEventListener("touchstart",e=>{sx=e.changedTouches[0].clientX;sy=e.changedTouches[0].clientY},{passive:true});card.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)){const next=idx+(dx<0?1:-1);if(next<0)return;if(next>=letters.length){progress.done=[...new Set([...progress.done,1])];progress.vowelIndex=0;save();history.back();return}progress.vowelIndex=next;localStorage.setItem(KEY,JSON.stringify(progress));openStage(1,false)}else if(dy>85&&dy>Math.abs(dx)){history.back()}},{passive:true});}
