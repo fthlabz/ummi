@@ -79,32 +79,29 @@ const harakat=[
 ];
 function renderHarakat(){
   const data=[
-    {name:"Üstün",mark:"َ",examples:["اَ"],sounds:["اَ"],read:"e",below:false},
-    {name:"Esre",mark:"ِ",examples:["اِ"],sounds:["اِ"],read:"i",below:true},
-    {name:"Ötre",mark:"ُ",examples:["اُ"],sounds:["اُ"],read:"ü",below:false},
-    {name:"İki esre",mark:"ٍ",examples:["اٍ"],sounds:["اِنْ"],read:"in",below:true},
-    {name:"İki üstün",mark:"ً",examples:["اً"],sounds:["اَنْ"],read:"en",below:false},
-    {name:"İki ötre",mark:"ٌ",examples:["اٌ"],sounds:["اُنْ"],read:"ün",below:false},
-    {name:"Cezm",mark:"ْ",examples:["اَبْ"],sounds:["اَبْ"],read:"eb",below:false},
-    {name:"Şedde",mark:"ّ",examples:["اَبَّ"],sounds:["اَبَّ"],read:"ebbe",below:false},
-    {name:"Med",mark:"ٓ",examples:["ا"],sounds:["ا"],read:"med",below:false},
-    {name:"Med Harfleri",mark:"ا و ي",examples:["ا"],sounds:["ا"],read:"med harfleri",below:false}
+    {name:"Üstün",mark:"َ",example:"اَ",sound:"اَ",position:"above"},
+    {name:"Esre",mark:"ِ",example:"اِ",sound:"اِ",position:"below"},
+    {name:"Ötre",mark:"ُ",example:"اُ",sound:"اُ",position:"above"},
+    {name:"İki esre",mark:"ٍ",example:"اٍ",sound:"اِنْ",position:"below"},
+    {name:"İki üstün",mark:"ً",example:"اً",sound:"اَنْ",position:"above"},
+    {name:"İki ötre",mark:"ٌ",example:"اٌ",sound:"اُنْ",position:"above"},
+    {name:"Cezm",mark:"ْ",example:"اَبْ",sound:"اَبْ",position:"above"},
+    {name:"Şedde",mark:"ّ",example:"اَبَّ",sound:"اَبَّ",position:"above"},
+    {name:"Med",mark:"ٓ",example:"ا",sound:"ا",position:"above"},
+    {name:"Med Harfleri",mark:"ا و ي",example:"ا",sound:"ا",position:"above"}
   ];
   const page=document.createElement("div");
   page.className="harakat-page";
-  page.style.cssText="width:100%;min-height:100dvh;background:#fff;color:#000;padding:12px 12px calc(42px + env(safe-area-inset-bottom));box-sizing:border-box;overflow:visible";
+  page.style.cssText="width:100%;min-height:100dvh;background:#fff;color:#000;padding:10px 12px calc(44px + env(safe-area-inset-bottom));box-sizing:border-box;overflow:visible";
   const heading=document.createElement("div");
   heading.textContent="Harekeleri Tanıma";
-  heading.style.cssText="font:700 25px/1.2 Arial,sans-serif;text-align:center;margin:4px 0 7px";
-  const sub=document.createElement("div");
-  sub.textContent="İşarete dokun, sesini dinle";
-  sub.style.cssText="font:14px Arial,sans-serif;color:#555;text-align:center;margin-bottom:14px";
+  heading.style.cssText="font:700 23px/1.2 Arial,sans-serif;text-align:center;margin:3px 0 12px";
   const grid=document.createElement("div");
   grid.style.cssText="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));direction:rtl;grid-auto-flow:row;gap:12px;align-items:stretch";
-  function speak(text){
+  function speak(value){
     if(!("speechSynthesis" in window))return;
     window.speechSynthesis.cancel();
-    const utterance=new SpeechSynthesisUtterance(text);
+    const utterance=new SpeechSynthesisUtterance(value);
     utterance.lang="ar-SA";utterance.rate=.48;utterance.pitch=.95;
     const voice=window.speechSynthesis.getVoices().find(v=>/^ar([_-]|$)/i.test(v.lang));
     if(voice)utterance.voice=voice;
@@ -112,35 +109,29 @@ function renderHarakat(){
   }
   data.forEach(item=>{
     const card=document.createElement("section");
-    card.style.cssText="direction:rtl;min-width:0;min-height:190px;border:1.5px solid #222;border-radius:13px;background:#fff;padding:10px 7px 12px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;box-sizing:border-box";
+    card.style.cssText="direction:rtl;min-width:0;min-height:205px;border:1.5px solid #222;border-radius:13px;background:#fff;padding:9px 7px 11px;display:flex;flex-direction:column;align-items:center;box-sizing:border-box";
     const title=document.createElement("div");
     title.textContent=item.name;
-    title.style.cssText="font:700 16px/1.2 Arial,sans-serif;text-align:center;min-height:2em;display:grid;place-items:center";
+    title.style.cssText="font:700 15px/1.2 Arial,sans-serif;text-align:center;min-height:25px;display:grid;place-items:center";
+    const stage=document.createElement("div");
+    stage.style.cssText="position:relative;width:100%;height:105px;flex:none;margin-top:5px";
+    const rule=document.createElement("div");
+    rule.style.cssText="position:absolute;left:7%;right:7%;top:50%;height:2px;background:#222;transform:translateY(-50%)";
     const mark=document.createElement("button");
     mark.type="button";mark.textContent=item.mark;
-    mark.setAttribute("aria-label",item.name+" işaretini dinle");
-    mark.style.cssText="border:0;background:transparent;padding:0;color:#000;cursor:pointer;font:50px/1.3 'Noto Naskh Arabic','Amiri','Geeza Pro',serif;direction:rtl;text-align:center;min-height:1.35em;display:grid;place-items:center";
-    mark.addEventListener("click",()=>speak(item.sounds[0]));
-    const rule=document.createElement("div");
-    rule.style.cssText="width:88%;height:2px;flex:none;background:#222;margin:7px 0";
-    const examples=document.createElement("div");
-    examples.style.cssText="display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;min-height:48px;direction:rtl";
-    item.examples.forEach((example,index)=>{
-      const button=document.createElement("button");
-      button.type="button";button.textContent=example;
-      button.setAttribute("aria-label",item.name+" örneği");
-      button.style.cssText="border:0;background:transparent;color:#000;padding:1px 5px;font:38px/1.4 'Noto Naskh Arabic','Amiri','Geeza Pro',serif;direction:rtl;cursor:pointer";
-      button.addEventListener("click",()=>speak(item.sounds[index]||item.sounds[0]));
-      examples.appendChild(button);
-    });
-    const reading=document.createElement("div");
-    reading.textContent=item.read;
-    reading.style.cssText="font:700 16px Arial,sans-serif;color:#222;text-align:center;margin-top:3px";
-    if(item.below){card.append(title,rule,mark,examples,reading);}
-    else{card.append(title,mark,rule,examples,reading);}
+    mark.setAttribute("aria-label",item.name);
+    mark.style.cssText="position:absolute;left:50%;transform:translateX(-50%);"+(item.position==="below"?"top:53%;":"bottom:53%;")+"border:0;background:transparent;padding:0;color:#000;cursor:pointer;font:52px/1.2 'Noto Naskh Arabic','Amiri','Geeza Pro',serif;direction:rtl;white-space:nowrap";
+    mark.addEventListener("click",()=>speak(item.sound));
+    stage.append(rule,mark);
+    const sample=document.createElement("button");
+    sample.type="button";sample.textContent=item.example;
+    sample.setAttribute("aria-label",item.name+" örneği");
+    sample.style.cssText="border:0;background:transparent;color:#000;padding:0 5px;margin-top:4px;font:42px/1.4 'Noto Naskh Arabic','Amiri','Geeza Pro',serif;direction:rtl;cursor:pointer";
+    sample.addEventListener("click",()=>speak(item.sound));
+    card.append(title,stage,sample);
     grid.appendChild(card);
   });
-  page.append(heading,sub,grid);
+  page.append(heading,grid);
   document.getElementById("lessonContent").appendChild(page);
 }
 function renderLetters(){const idx=Math.min(progress.letterIndex??0,letters.length-1);const [g]=letters[idx];const card=document.createElement("button");card.type="button";card.className="practicecard";card.style.cssText="width:100%;height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:80vh;border:0;background:#fff;display:grid;place-items:center;margin:0;padding:0;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none";card.setAttribute("aria-label","Arabic letter");card.innerHTML='<div class="practiceglyph" dir="rtl">'+g+'</div>';card.onclick=()=>speakArabic(g);document.getElementById("lessonContent").appendChild(card);let startX=0,startY=0;card.addEventListener("touchstart",e=>{startX=e.changedTouches[0].clientX;startY=e.changedTouches[0].clientY},{passive:true});card.addEventListener("touchmove",e=>{e.preventDefault()},{passive:false});card.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.15){if(dx<0)moveLetter(1);else moveLetter(-1)}},{passive:true});}
