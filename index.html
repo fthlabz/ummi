@@ -78,37 +78,75 @@ const harakat=[
 {glyph:"ِ",name:"Esre",audio:"إِ"}
 ];
 function renderHarakat(){
-const card=document.createElement("div");
-card.className="practicecard";
-card.style.cssText="width:100vw;height:100dvh;min-height:100dvh;border:0;border-radius:0;background:#fff;display:flex;align-items:center;justify-content:center;margin:0;padding:0;overflow:hidden;touch-action:manipulation;position:relative";
-const board=document.createElement("div");
-board.style.cssText="width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;padding:5vh 5vw;box-sizing:border-box";
-const upper=document.createElement("div");
-upper.style.cssText="height:48%;width:100%;display:flex;align-items:flex-end;justify-content:space-between;gap:1.2vw;border-bottom:2px solid #111;padding:0 1vw 2vh;box-sizing:border-box";
-const lower=document.createElement("div");
-lower.style.cssText="height:34%;width:100%;display:flex;align-items:flex-start;justify-content:flex-end;gap:7vw;padding:2vh 9vw 0 1vw;box-sizing:border-box";
-function add(item,parent,size){
-const b=document.createElement("button");b.type="button";b.textContent=item.glyph;b.setAttribute("aria-label",item.name);
-b.style.cssText="border:0;background:transparent;color:#000;padding:0;font-family:'Noto Naskh Arabic','Amiri','Geeza Pro',serif;font-size:"+size+";line-height:1.1;white-space:nowrap;min-width:0;display:flex;align-items:center;justify-content:center";
-b.addEventListener("click",()=>speakHarakat(item));parent.appendChild(b);
+  const root=document.createElement("div");
+  root.className="harakat-page";
+  root.style.cssText="width:100vw;height:100dvh;min-height:100dvh;background:#fff;color:#000;display:grid;grid-template-columns:56% 44%;gap:0;padding:clamp(8px,2.2vh,18px) clamp(8px,2vw,20px);overflow:hidden;box-sizing:border-box;font-family:Georgia,'Times New Roman',serif";
+  const left=document.createElement("section");
+  left.style.cssText="min-width:0;height:100%;display:flex;flex-direction:column;padding-right:1.4vw;box-sizing:border-box";
+  const right=document.createElement("section");
+  right.style.cssText="min-width:0;height:100%;display:flex;flex-direction:column;padding-left:1.4vw;box-sizing:border-box";
+  function heading(parent,text,align){
+    const h=document.createElement("div");h.textContent=text;
+    h.style.cssText="height:18%;min-height:28px;display:flex;align-items:center;justify-content:"+align+";font:700 clamp(15px,3.3vh,25px)/1.1 Arial,sans-serif;white-space:nowrap";
+    parent.appendChild(h);
+  }
+  function makeItem(item,small=false){
+    const wrap=document.createElement("div");
+    wrap.style.cssText="min-width:0;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:1px;overflow:visible";
+    const label=document.createElement("div");label.textContent=item.name;
+    label.style.cssText="font:700 clamp(9px,1.8vh,15px)/1.15 Arial,sans-serif;text-align:center;white-space:nowrap;min-height:2.3em;display:flex;align-items:flex-end;justify-content:center";
+    const glyph=document.createElement("div");glyph.textContent=item.glyph;
+    glyph.style.cssText="font:clamp(28px,6.4vh,54px)/1.15 'Noto Naskh Arabic','Amiri','Geeza Pro',serif;min-height:1.25em;display:grid;place-items:center;direction:rtl";
+    const sample=document.createElement("button");sample.type="button";sample.textContent=item.example;
+    sample.setAttribute("aria-label",item.name+" örneği "+item.reading);
+    sample.style.cssText="margin-top:5px;min-width:0;max-width:100%;padding:4px 5px;border:1.5px solid #222;border-radius:5px;background:#fff;color:#000;font:clamp(19px,4.3vh,36px)/1.3 'Noto Naskh Arabic','Amiri','Geeza Pro',serif;white-space:nowrap;direction:rtl;cursor:pointer";
+    sample.addEventListener("click",()=>speakText(item.audio));
+    wrap.append(label,glyph,sample);
+    return wrap;
+  }
+  function speakText(value){
+    if(!("speechSynthesis" in window))return;
+    window.speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(value);u.lang="ar-SA";u.rate=.48;u.pitch=.95;
+    const voice=window.speechSynthesis.getVoices().find(v=>/^ar([_-]|$)/i.test(v.lang));if(voice)u.voice=voice;
+    window.speechSynthesis.speak(u);
+  }
+  heading(left,"Med Harfleri","flex-start");
+  const leftItems=[
+    {name:"Med Harfleri",glyph:"ا و ي",example:"ا و ي",reading:"elif vav ye",audio:"أَلِفْ وَاوْ يَاء"},
+    {name:"Med",glyph:"ٓ",example:"آ",reading:"med",audio:"آ"},
+    {name:"Med",glyph:"ـٰ",example:"هٰذَا",reading:"medli elif",audio:"هَٰذَا"},
+    {name:"Şedde",glyph:"ّ",example:"اَبَّ",reading:"ebbe",audio:"أَبَّ"},
+    {name:"Cezm",glyph:"ْ",example:"اَبْ",reading:"eb",audio:"أَبْ"},
+    {name:"İki ötre",glyph:"ٌ",example:"اٌ",reading:"en",audio:"أُنْ"},
+    {name:"İki üstün",glyph:"ً",example:"اً",reading:"en",audio:"أَنْ"}
+  ];
+  const leftSymbols=document.createElement("div");
+  leftSymbols.style.cssText="height:39%;display:flex;align-items:flex-end;gap:.25vw;padding:0 .3vw 1vh;border-bottom:2px solid #111;box-sizing:border-box";
+  leftItems.forEach((item,i)=>leftSymbols.appendChild(makeItem(item,i===0)));
+  left.appendChild(leftSymbols);
+  const leftFoot=document.createElement("div");leftFoot.textContent="Örneğe dokun, sesini dinle";
+  leftFoot.style.cssText="font:11px Arial,sans-serif;color:#444;text-align:center;padding-top:1.2vh";
+  left.appendChild(leftFoot);
+  heading(right,"Harekeler:","flex-end");
+  const top=document.createElement("div");
+  top.style.cssText="height:39%;display:grid;grid-template-columns:1fr 1fr;align-items:end;border-bottom:2px solid #111;padding:0 .5vw 1vh;box-sizing:border-box";
+  const bottom=document.createElement("div");
+  bottom.style.cssText="height:39%;display:grid;grid-template-columns:1fr 1fr;align-items:start;padding:1vh .5vw 0;box-sizing:border-box";
+  const rightTop=[
+    {name:"Ötre",glyph:"ُ",example:"اُ",reading:"ü",audio:"أُ"},
+    {name:"Üstün",glyph:"َ",example:"اَ",reading:"e",audio:"أَ"}
+  ];
+  const rightBottom=[
+    {name:"İki esre",glyph:"ٍ",example:"اٍ",reading:"in",audio:"إِنْ"},
+    {name:"Esre",glyph:"ِ",example:"اِ",reading:"i",audio:"إِ"}
+  ];
+  rightTop.forEach(item=>top.appendChild(makeItem(item)));
+  rightBottom.forEach(item=>bottom.appendChild(makeItem(item)));
+  right.append(top,bottom);
+  root.append(left,right);
+  document.getElementById("lessonContent").appendChild(root);
 }
-add(harakat[0],upper,"clamp(54px,11vh,100px)");
-harakat.slice(1,8).forEach(x=>add(x,upper,"clamp(34px,7vh,66px)"));
-harakat.slice(8).forEach(x=>add(x,lower,"clamp(38px,8vh,74px)"));
-board.appendChild(upper);board.appendChild(lower);
-card.appendChild(board);
-document.getElementById("lessonContent").appendChild(card);
-}
-function speakHarakat(item){
-if(!("speechSynthesis" in window))return;
-window.speechSynthesis.cancel();
-const u=new SpeechSynthesisUtterance(item.audio);
-u.lang="ar-SA";u.pitch=0.9;u.rate=0.42;
-const v=window.speechSynthesis.getVoices().find(x=>/^ar([_-]|$)/i.test(x.lang));if(v)u.voice=v;
-window.speechSynthesis.speak(u);
-}
-function moveHarakat(step){}
-
 function renderLetters(){const idx=Math.min(progress.letterIndex??0,letters.length-1);const [g]=letters[idx];const card=document.createElement("button");card.type="button";card.className="practicecard";card.style.cssText="width:100%;height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:80vh;border:0;background:#fff;display:grid;place-items:center;margin:0;padding:0;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none";card.setAttribute("aria-label","Arabic letter");card.innerHTML='<div class="practiceglyph" dir="rtl">'+g+'</div>';card.onclick=()=>speakArabic(g);document.getElementById("lessonContent").appendChild(card);let startX=0,startY=0;card.addEventListener("touchstart",e=>{startX=e.changedTouches[0].clientX;startY=e.changedTouches[0].clientY},{passive:true});card.addEventListener("touchmove",e=>{e.preventDefault()},{passive:false});card.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.15){if(dx<0)moveLetter(1);else moveLetter(-1)}},{passive:true});}
 function moveLetter(step){const idx=Math.min(progress.letterIndex??0,letters.length-1),next=idx+step;if(next<0)return;if(next>=letters.length){progress.done=[...new Set([...progress.done,0])];progress.letterIndex=0;save();history.back();return}progress.letterIndex=next;localStorage.setItem(KEY,JSON.stringify(progress));openStage(0,false)}
 function renderVowels(){const idx=Math.min(progress.vowelIndex??0,letters.length-1);const [g]=letters[idx];const card=document.createElement("button");card.type="button";card.className="practicecard";card.style.cssText="width:100%;height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:80vh;border:0;background:#fff;display:grid;place-items:center;margin:0;padding:0;touch-action:manipulation";card.innerHTML='<div class="practiceglyph" dir="rtl" style="font-size:clamp(76px,24vw,150px)">'+g+'َ　'+g+'ِ　'+g+'ُ</div>';card.onclick=()=>{if(!("speechSynthesis"in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(g+"َ، "+g+"ِ، "+g+"ُ");u.lang="ar-SA";u.rate=0.48;window.speechSynthesis.speak(u)};document.getElementById("lessonContent").appendChild(card);let sx=0,sy=0;card.addEventListener("touchstart",e=>{sx=e.changedTouches[0].clientX;sy=e.changedTouches[0].clientY},{passive:true});card.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)){const next=idx+(dx<0?1:-1);if(next<0)return;if(next>=letters.length){progress.done=[...new Set([...progress.done,1])];progress.vowelIndex=0;save();history.back();return}progress.vowelIndex=next;localStorage.setItem(KEY,JSON.stringify(progress));openStage(1,false)}else if(dy>85&&dy>Math.abs(dx)){history.back()}},{passive:true});}
