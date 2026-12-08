@@ -80,24 +80,21 @@ const harakat=[
 function renderHarakat(){
 const card=document.createElement("div");
 card.className="practicecard";
-card.style.cssText="width:100%;height:100dvh;min-height:100dvh;border:0;border-radius:0;background:#fff;display:flex;align-items:center;justify-content:center;margin:0;padding:0;overflow:hidden;touch-action:pan-y;overscroll-behavior:none;position:relative";
+card.style.cssText="width:100vw;height:100dvh;min-height:100dvh;border:0;border-radius:0;background:#fff;display:flex;align-items:center;justify-content:center;margin:0;padding:0;overflow:hidden;touch-action:manipulation;position:relative";
 const board=document.createElement("div");
-board.style.cssText="width:94vh;height:92vw;max-width:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(90deg);transform-origin:center;display:flex;flex-direction:column;justify-content:center;padding:3vw 4vh;box-sizing:border-box";
-const heading=document.createElement("div");
-heading.textContent=" ";
-heading.style.cssText="height:1px";
-board.appendChild(heading);
+board.style.cssText="width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;padding:5vh 5vw;box-sizing:border-box";
 const upper=document.createElement("div");
-upper.style.cssText="display:flex;align-items:flex-end;justify-content:space-between;gap:2vw;height:42%;border-bottom:2px solid #111;padding:0 1vw 10px;box-sizing:border-box";
+upper.style.cssText="height:48%;width:100%;display:flex;align-items:flex-end;justify-content:space-between;gap:1.2vw;border-bottom:2px solid #111;padding:0 1vw 2vh;box-sizing:border-box";
 const lower=document.createElement("div");
-lower.style.cssText="display:flex;align-items:flex-start;justify-content:flex-end;gap:5vw;height:42%;padding:10px 7vw 0 1vw;box-sizing:border-box";
-function add(item,parent){
+lower.style.cssText="height:34%;width:100%;display:flex;align-items:flex-start;justify-content:flex-end;gap:7vw;padding:2vh 9vw 0 1vw;box-sizing:border-box";
+function add(item,parent,size){
 const b=document.createElement("button");b.type="button";b.textContent=item.glyph;b.setAttribute("aria-label",item.name);
-b.style.cssText="border:0;background:transparent;color:#000;padding:0 5px;font-family:'Noto Naskh Arabic','Amiri','Geeza Pro',serif;font-size:clamp(58px,10vh,112px);line-height:1.15;white-space:nowrap;min-width:0;display:flex;align-items:center;justify-content:center";
+b.style.cssText="border:0;background:transparent;color:#000;padding:0;font-family:'Noto Naskh Arabic','Amiri','Geeza Pro',serif;font-size:"+size+";line-height:1.1;white-space:nowrap;min-width:0;display:flex;align-items:center;justify-content:center";
 b.addEventListener("click",()=>speakHarakat(item));parent.appendChild(b);
 }
-harakat.slice(0,6).forEach(x=>add(x,upper));
-harakat.slice(6).forEach(x=>add(x,lower));
+add(harakat[0],upper,"clamp(54px,11vh,100px)");
+harakat.slice(1,8).forEach(x=>add(x,upper,"clamp(34px,7vh,66px)"));
+harakat.slice(8).forEach(x=>add(x,lower,"clamp(38px,8vh,74px)"));
 board.appendChild(upper);board.appendChild(lower);
 card.appendChild(board);
 document.getElementById("lessonContent").appendChild(card);
