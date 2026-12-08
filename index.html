@@ -78,7 +78,7 @@ const harakat=[
 {glyph:"ِ",name:"Esre",audio:"إِ"}
 ];
 function renderHarakat(){
-  // Hareke işaretleri ve med harfleri ayrı ayrı gösterilir; örnek harf eklenmez.
+  // Cüzdeki harekeler ayrı işaretler; med harfleri ise üç ayrı çekme kartıdır.
   const data=[
     {mark:"َ",sound:"اَ",position:"above"},
     {mark:"ِ",sound:"اِ",position:"below"},
@@ -88,10 +88,10 @@ function renderHarakat(){
     {mark:"ٌ",sound:"اُنْ",position:"above"},
     {mark:"ْ",sound:"اَبْ",position:"above"},
     {mark:"ّ",sound:"اَبَّ",position:"above"},
-    {mark:"ٓ",sound:"eeee",language:"tr-TR",position:"above"},
-    {mark:"ا",sound:"eeee",language:"tr-TR",position:"above"},
-    {mark:"ي",sound:"iiiii",language:"tr-TR",position:"below"},
-    {mark:"و",sound:"üüüüü",language:"tr-TR",position:"above"}
+    {mark:"ٓ",sound:"eeee",language:"tr-TR",position:"above",kind:"med"},
+    {mark:"ا",sound:"eeee",language:"tr-TR",kind:"letter"},
+    {mark:"ي",sound:"iiiii",language:"tr-TR",kind:"letter"},
+    {mark:"و",sound:"üüüü",language:"tr-TR",kind:"letter"}
   ];
   const page=document.createElement("div");
   page.className="harakat-page";
@@ -115,16 +115,18 @@ function renderHarakat(){
   data.forEach(item=>{
     const card=document.createElement("button");
     card.type="button";
-    card.setAttribute("aria-label","İşareti dinle");
-    card.style.cssText="direction:rtl;appearance:none;-webkit-appearance:none;display:flex;position:relative;min-width:0;min-height:164px;overflow:hidden;border:1.5px solid #222;border-radius:13px;background:#fff;color:#000;padding:8px;align-items:center;justify-content:center;box-sizing:border-box;cursor:pointer;touch-action:manipulation";
+    card.setAttribute("aria-label",item.kind==="letter"?"Med harfini dinle":"Harekeyi dinle");
+    card.style.cssText="direction:rtl;appearance:none;-webkit-appearance:none;display:flex;position:relative;min-width:0;min-height:158px;overflow:hidden;border:1.5px solid #222;border-radius:13px;background:#fff;color:#000;padding:8px;align-items:center;justify-content:center;box-sizing:border-box;cursor:pointer;touch-action:manipulation";
     const stage=document.createElement("div");
-    stage.style.cssText="position:relative;width:100%;height:132px;min-width:0;display:flex;align-items:center;justify-content:center;overflow:hidden";
+    stage.style.cssText="position:relative;width:100%;height:136px;min-width:0;display:flex;align-items:center;justify-content:center;overflow:hidden";
     const rule=document.createElement("div");
     rule.style.cssText="position:absolute;left:7%;right:7%;top:50%;height:2px;background:#222;transform:translateY(-50%)";
     const mark=document.createElement("span");
     mark.textContent=item.mark;
-    const isLetter=["ا","ي","و"].includes(item.mark);
-    mark.style.cssText="position:absolute;left:50%;top:"+(isLetter?"50%":item.position==="below"?"49%":"-2%")+";transform:translate("+ (isLetter?"-50%":"-50%,0") +");color:#000;font:"+(isLetter?"82px/1.2":"92px/1.25")+" 'Noto Naskh Arabic','Amiri','Geeza Pro',serif;direction:rtl;text-align:center;white-space:nowrap;pointer-events:none";
+    const isLetter=item.kind==="letter";
+    const isMed=item.kind==="med";
+    const top=isLetter?"50%":item.position==="below"?"72%":isMed?"29%":"29%";
+    mark.style.cssText="position:absolute;left:50%;top:"+top+";transform:translate(-50%,-50%);color:#000;font:"+(isLetter?"82px/1.2":isMed?"88px/1.2":"82px/1.2")+" 'Noto Naskh Arabic','Amiri','Geeza Pro',serif;direction:rtl;text-align:center;white-space:nowrap;pointer-events:none;line-height:1.2";
     stage.append(rule,mark);
     card.appendChild(stage);
     card.addEventListener("click",()=>speak(item.sound,item.language));
