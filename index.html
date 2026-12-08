@@ -23,7 +23,7 @@ header{padding:24px 2px 18px;display:flex;align-items:center;justify-content:spa
 .choices{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.choice{padding:14px;border-radius:13px;background:var(--panel2);border:1px solid var(--line);cursor:pointer}.choice.correct{border-color:#8eaf86;background:#263b2b}.choice.wrong{border-color:var(--danger)}
 footer{color:#000;text-align:center;font-size:11px;padding:28px 0 8px}\nhtml:has(body.learning-only),body.learning-only{background:#fff;color:#000;overflow:hidden;height:100%;overscroll-behavior:none;touch-action:none}body.learning-only .app{padding:0;margin:0;max-width:none;height:100dvh}body.learning-only header,body.learning-only footer,body.learning-only .lessonhead,body.learning-only .back,body.learning-only #lessonNotice,body.learning-only #lessonView>.controls{display:none!important}body.learning-only #lessonView{height:100dvh;width:100vw;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}body.learning-only #lessonContent{height:100%;width:100%}body.learning-only .practicecard{box-shadow:none!important}\nbody:not(.learning-only) .hero{display:none!important}body:not(.learning-only) .stage{background:#fff;color:#000;border:1px solid #ddd;padding:18px}body:not(.learning-only) .stage.current{background:#fff;border:2px solid #111}body:not(.learning-only) .stagecopy strong{font-size:17px}body:not(.learning-only) .stageend{color:#000}
 @media(min-width:560px){.letters{grid-template-columns:repeat(7,minmax(0,1fr))}.hero{padding:28px}.app{padding-left:24px;padding-right:24px}}
-\nhtml:has(body.harakat-scroll),body.harakat-scroll{height:auto!important;min-height:100%;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:auto!important;touch-action:pan-y!important}body.harakat-scroll .app{height:auto!important;min-height:100dvh!important;padding:0 0 calc(24px + env(safe-area-inset-bottom))!important}body.harakat-scroll #lessonView{height:auto!important;min-height:100dvh!important;width:100%;padding:env(safe-area-inset-top) 0 0!important}body.harakat-scroll #lessonContent{height:auto!important;min-height:0!important;overflow:visible!important}body.harakat-scroll .harakat-page{padding-bottom:calc(32px + env(safe-area-inset-bottom))!important}\n</style>
+\nhtml:has(body.harakat-scroll),body.harakat-scroll{height:auto!important;min-height:100%;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:auto!important;touch-action:pan-y!important}body.harakat-scroll .app{height:auto!important;min-height:100dvh!important;padding:0 0 calc(24px + env(safe-area-inset-bottom))!important}body.harakat-scroll #lessonView{height:auto!important;min-height:100dvh!important;width:100%;padding:env(safe-area-inset-top) 0 0!important}body.harakat-scroll #lessonContent{height:auto!important;min-height:0!important;overflow:visible!important}body.harakat-scroll .harakat-page{padding-bottom:calc(32px + env(safe-area-inset-bottom))!important}\n\nhtml:has(body.harakat-scroll){height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important}body.harakat-scroll{height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important;position:static!important;touch-action:pan-y!important;overscroll-behavior-y:contain!important}body.harakat-scroll .app{height:auto!important;min-height:100dvh!important;overflow:visible!important;padding:env(safe-area-inset-top) 0 calc(40px + env(safe-area-inset-bottom))!important}body.harakat-scroll #lessonView{height:auto!important;min-height:100dvh!important;overflow:visible!important}body.harakat-scroll #lessonContent{height:auto!important;min-height:0!important;overflow:visible!important}body.harakat-scroll .harakat-page{height:auto!important;min-height:100dvh!important;overflow:visible!important;padding-bottom:calc(50px + env(safe-area-inset-bottom))!important}\n</style>
 </head>
 <body>
 <div class="app">
@@ -79,28 +79,28 @@ const harakat=[
 ];
 function renderHarakat(){
   const data=[
-    {name:"Üstün",mark:"َ",examples:["أَ","بَ"],sounds:["أَ","بَ"],read:"e"},
-    {name:"Esre",mark:"ِ",examples:["إِ","بِ"],sounds:["إِ","بِ"],read:"i"},
-    {name:"Ötre",mark:"ُ",examples:["أُ","بُ"],sounds:["أُ","بُ"],read:"ü"},
-    {name:"İki esre",mark:"ٍ",examples:["بٍ"],sounds:["بِنْ"],read:"in"},
-    {name:"İki üstün",mark:"ً",examples:["بًا"],sounds:["بَنْ"],read:"en"},
-    {name:"İki ötre",mark:"ٌ",examples:["بٌ"],sounds:["بُنْ"],read:"ün"},
-    {name:"Cezm",mark:"ْ",examples:["أَبْ"],sounds:["أَبْ"],read:"cezmli be"},
-    {name:"Şedde",mark:"ّ",examples:["أَبَّ"],sounds:["أَبَّ"],read:"şeddeli be"},
-    {name:"Med",mark:"ٓ",examples:["بَا"],sounds:["بَا"],read:"uzatmalı be"},
-    {name:"Med Harfleri",mark:"ا و ي",examples:["بَا","بُو","بِي"],sounds:["بَا","بُو","بِي"],read:"elif, vav, ye"}
+    {name:"Üstün",mark:"َ",examples:["أَ"],sounds:["أَ"],read:"e",below:false},
+    {name:"Esre",mark:"ِ",examples:["إِ"],sounds:["إِ"],read:"i",below:true},
+    {name:"Ötre",mark:"ُ",examples:["أُ"],sounds:["أُ"],read:"ü",below:false},
+    {name:"İki esre",mark:"ٍ",examples:["بٍ"],sounds:["بِنْ"],read:"in",below:true},
+    {name:"İki üstün",mark:"ً",examples:["بً"],sounds:["بَنْ"],read:"en",below:false},
+    {name:"İki ötre",mark:"ٌ",examples:["بٌ"],sounds:["بُنْ"],read:"ün",below:false},
+    {name:"Cezm",mark:"ْ",examples:["اَبْ"],sounds:["أَبْ"],read:"eb",below:false},
+    {name:"Şedde",mark:"ّ",examples:["اَبَّ"],sounds:["أَبَّ"],read:"ebbe",below:false},
+    {name:"Med",mark:"ٓ",examples:["ا","بَا"],sounds:["أَلِف","بَا"],read:"med",below:false},
+    {name:"Med Harfleri",mark:"ا",examples:["ا","بَا"],sounds:["أَلِف","بَا"],read:"elif",below:false}
   ];
   const page=document.createElement("div");
   page.className="harakat-page";
-  page.style.cssText="width:100%;min-height:100dvh;background:#fff;color:#000;padding:12px 12px 30px;box-sizing:border-box;overflow:visible";
+  page.style.cssText="width:100%;min-height:100dvh;background:#fff;color:#000;padding:12px 12px calc(42px + env(safe-area-inset-bottom));box-sizing:border-box;overflow:visible";
   const heading=document.createElement("div");
   heading.textContent="Harekeleri Tanıma";
-  heading.style.cssText="font:700 23px/1.2 Arial,sans-serif;text-align:center;margin:4px 0 7px";
+  heading.style.cssText="font:700 25px/1.2 Arial,sans-serif;text-align:center;margin:4px 0 7px";
   const sub=document.createElement("div");
-  sub.textContent="Her işarete veya örneğe dokun, sesini dinle";
-  sub.style.cssText="font:13px Arial,sans-serif;color:#555;text-align:center;margin-bottom:13px";
+  sub.textContent="İşarete dokun, sesini dinle";
+  sub.style.cssText="font:14px Arial,sans-serif;color:#555;text-align:center;margin-bottom:14px";
   const grid=document.createElement("div");
-  grid.style.cssText="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));direction:rtl;grid-auto-flow:row;gap:10px;align-items:stretch";
+  grid.style.cssText="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));direction:rtl;grid-auto-flow:row;gap:12px;align-items:stretch";
   function speak(text){
     if(!("speechSynthesis" in window))return;
     window.speechSynthesis.cancel();
@@ -112,31 +112,32 @@ function renderHarakat(){
   }
   data.forEach(item=>{
     const card=document.createElement("section");
-    card.style.cssText="direction:rtl;min-width:0;min-height:145px;border:1.5px solid #222;border-radius:12px;background:#fff;padding:8px 6px 9px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;box-sizing:border-box";
+    card.style.cssText="direction:rtl;min-width:0;min-height:190px;border:1.5px solid #222;border-radius:13px;background:#fff;padding:10px 7px 12px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;box-sizing:border-box";
     const title=document.createElement("div");
     title.textContent=item.name;
-    title.style.cssText="font:700 14px/1.2 Arial,sans-serif;text-align:center;min-height:2em;display:grid;place-items:center";
+    title.style.cssText="font:700 16px/1.2 Arial,sans-serif;text-align:center;min-height:2em;display:grid;place-items:center";
     const mark=document.createElement("button");
     mark.type="button";mark.textContent=item.mark;
     mark.setAttribute("aria-label",item.name+" işaretini dinle");
-    mark.style.cssText="border:0;background:transparent;padding:0;color:#000;cursor:pointer;font:38px/1.35 'Noto Naskh Arabic','Amiri','Geeza Pro',serif;direction:rtl;text-align:center;min-height:1.3em;display:grid;place-items:center";
+    mark.style.cssText="border:0;background:transparent;padding:0;color:#000;cursor:pointer;font:50px/1.3 'Noto Naskh Arabic','Amiri','Geeza Pro',serif;direction:rtl;text-align:center;min-height:1.35em;display:grid;place-items:center";
     mark.addEventListener("click",()=>speak(item.sounds[0]));
     const rule=document.createElement("div");
-    rule.style.cssText="width:88%;height:1.5px;background:#222;margin:5px 0";
+    rule.style.cssText="width:88%;height:2px;flex:none;background:#222;margin:7px 0";
     const examples=document.createElement("div");
-    examples.style.cssText="display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:wrap;min-height:40px;direction:rtl";
+    examples.style.cssText="display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;min-height:48px;direction:rtl";
     item.examples.forEach((example,index)=>{
       const button=document.createElement("button");
       button.type="button";button.textContent=example;
       button.setAttribute("aria-label",item.name+" örneği");
-      button.style.cssText="border:0;background:transparent;color:#000;padding:1px 4px;font:30px/1.35 'Noto Naskh Arabic','Amiri','Geeza Pro',serif;direction:rtl;cursor:pointer";
+      button.style.cssText="border:0;background:transparent;color:#000;padding:1px 5px;font:38px/1.4 'Noto Naskh Arabic','Amiri','Geeza Pro',serif;direction:rtl;cursor:pointer";
       button.addEventListener("click",()=>speak(item.sounds[index]||item.sounds[0]));
       examples.appendChild(button);
     });
     const reading=document.createElement("div");
     reading.textContent=item.read;
-    reading.style.cssText="font:600 13px Arial,sans-serif;color:#333;text-align:center;margin-top:2px";
-    card.append(title,mark,rule,examples,reading);
+    reading.style.cssText="font:700 16px Arial,sans-serif;color:#222;text-align:center;margin-top:3px";
+    if(item.below){card.append(title,rule,mark,examples,reading);}
+    else{card.append(title,mark,rule,examples,reading);}
     grid.appendChild(card);
   });
   page.append(heading,sub,grid);
