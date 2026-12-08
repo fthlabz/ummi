@@ -78,17 +78,20 @@ const harakat=[
 {glyph:"ِ",name:"Esre",audio:"إِ"}
 ];
 function renderHarakat(){
+  // Hareke işaretleri ve med harfleri ayrı ayrı gösterilir; örnek harf eklenmez.
   const data=[
     {mark:"َ",sound:"اَ",position:"above"},
     {mark:"ِ",sound:"اِ",position:"below"},
     {mark:"ُ",sound:"اُ",position:"above"},
-    {mark:"ٍ",sound:"اِنْ",position:"below"},
     {mark:"ً",sound:"اَنْ",position:"above"},
+    {mark:"ٍ",sound:"اِنْ",position:"below"},
     {mark:"ٌ",sound:"اُنْ",position:"above"},
     {mark:"ْ",sound:"اَبْ",position:"above"},
     {mark:"ّ",sound:"اَبَّ",position:"above"},
-    {mark:"ٓ",sound:"اااا",position:"above"},
-    {mark:"ا و ي",sound:"ااا اِيِي اُوُو",position:"above"}
+    {mark:"ٓ",sound:"eeee",language:"tr-TR",position:"above"},
+    {mark:"ا",sound:"eeee",language:"tr-TR",position:"above"},
+    {mark:"ي",sound:"iiiii",language:"tr-TR",position:"below"},
+    {mark:"و",sound:"üüüüü",language:"tr-TR",position:"above"}
   ];
   const page=document.createElement("div");
   page.className="harakat-page";
@@ -98,30 +101,33 @@ function renderHarakat(){
   heading.style.cssText="font:700 23px/1.2 Arial,sans-serif;text-align:center;margin:3px 0 14px";
   const grid=document.createElement("div");
   grid.style.cssText="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));direction:rtl;grid-auto-flow:row;gap:12px;align-items:stretch";
-  function speak(value){
+  function speak(value,language){
     if(!("speechSynthesis" in window))return;
     window.speechSynthesis.cancel();
     const utterance=new SpeechSynthesisUtterance(value);
-    utterance.lang="ar-SA";utterance.rate=.48;utterance.pitch=.95;
-    const voice=window.speechSynthesis.getVoices().find(v=>/^ar([_-]|$)/i.test(v.lang));
+    utterance.lang=language||"ar-SA";
+    utterance.rate=language==="tr-TR"?.72:.48;
+    utterance.pitch=.95;
+    const voice=window.speechSynthesis.getVoices().find(v=>language==="tr-TR"?/^tr([_-]|$)/i.test(v.lang):/^ar([_-]|$)/i.test(v.lang));
     if(voice)utterance.voice=voice;
     window.speechSynthesis.speak(utterance);
   }
   data.forEach(item=>{
     const card=document.createElement("button");
     card.type="button";
-    card.setAttribute("aria-label","Harekeyi dinle");
-    card.style.cssText="direction:rtl;appearance:none;-webkit-appearance:none;display:flex;position:relative;min-width:0;min-height:175px;overflow:hidden;border:1.5px solid #222;border-radius:13px;background:#fff;color:#000;padding:8px;align-items:center;justify-content:center;box-sizing:border-box;cursor:pointer";
+    card.setAttribute("aria-label","İşareti dinle");
+    card.style.cssText="direction:rtl;appearance:none;-webkit-appearance:none;display:flex;position:relative;min-width:0;min-height:164px;overflow:hidden;border:1.5px solid #222;border-radius:13px;background:#fff;color:#000;padding:8px;align-items:center;justify-content:center;box-sizing:border-box;cursor:pointer;touch-action:manipulation";
     const stage=document.createElement("div");
-    stage.style.cssText="position:relative;width:100%;height:125px;min-width:0;display:flex;align-items:center;justify-content:center;overflow:hidden";
+    stage.style.cssText="position:relative;width:100%;height:132px;min-width:0;display:flex;align-items:center;justify-content:center;overflow:hidden";
     const rule=document.createElement("div");
-    rule.style.cssText="position:absolute;left:5%;right:5%;top:50%;height:2px;background:#222;transform:translateY(-50%)";
+    rule.style.cssText="position:absolute;left:7%;right:7%;top:50%;height:2px;background:#222;transform:translateY(-50%)";
     const mark=document.createElement("span");
     mark.textContent=item.mark;
-    mark.style.cssText="position:absolute;left:50%;top:"+(item.position==="below"?"50%":"0")+";transform:translateX(-50%);max-width:94%;overflow:hidden;text-overflow:clip;white-space:nowrap;color:#000;font:68px/1.35 'Noto Naskh Arabic','Amiri','Geeza Pro',serif;direction:rtl;text-align:center;pointer-events:none";
+    const isLetter=["ا","ي","و"].includes(item.mark);
+    mark.style.cssText="position:absolute;left:50%;top:"+(isLetter?"50%":item.position==="below"?"49%":"-2%")+";transform:translate("+ (isLetter?"-50%":"-50%,0") +");color:#000;font:"+(isLetter?"82px/1.2":"92px/1.25")+" 'Noto Naskh Arabic','Amiri','Geeza Pro',serif;direction:rtl;text-align:center;white-space:nowrap;pointer-events:none";
     stage.append(rule,mark);
     card.appendChild(stage);
-    card.addEventListener("click",()=>speak(item.sound));
+    card.addEventListener("click",()=>speak(item.sound,item.language));
     grid.appendChild(card);
   });
   page.append(heading,grid);
