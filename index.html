@@ -78,74 +78,66 @@ const harakat=[
 {glyph:"ِ",name:"Esre",audio:"إِ"}
 ];
 function renderHarakat(){
-  const root=document.createElement("div");
-  root.className="harakat-page";
-  root.style.cssText="width:100vw;height:100dvh;min-height:100dvh;background:#fff;color:#000;display:grid;grid-template-columns:56% 44%;gap:0;padding:clamp(8px,2.2vh,18px) clamp(8px,2vw,20px);overflow:hidden;box-sizing:border-box;font-family:Georgia,'Times New Roman',serif";
-  const left=document.createElement("section");
-  left.style.cssText="min-width:0;height:100%;display:flex;flex-direction:column;padding-right:1.4vw;box-sizing:border-box";
-  const right=document.createElement("section");
-  right.style.cssText="min-width:0;height:100%;display:flex;flex-direction:column;padding-left:1.4vw;box-sizing:border-box";
-  function heading(parent,text,align){
-    const h=document.createElement("div");h.textContent=text;
-    h.style.cssText="height:18%;min-height:28px;display:flex;align-items:center;justify-content:"+align+";font:700 clamp(15px,3.3vh,25px)/1.1 Arial,sans-serif;white-space:nowrap";
-    parent.appendChild(h);
-  }
-  function makeItem(item,small=false){
-    const wrap=document.createElement("div");
-    wrap.style.cssText="min-width:0;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:1px;overflow:visible";
-    const label=document.createElement("div");label.textContent=item.name;
-    label.style.cssText="font:700 clamp(9px,1.8vh,15px)/1.15 Arial,sans-serif;text-align:center;white-space:nowrap;min-height:2.3em;display:flex;align-items:flex-end;justify-content:center";
-    const glyph=document.createElement("div");glyph.textContent=item.glyph;
-    glyph.style.cssText="font:clamp(28px,6.4vh,54px)/1.15 'Noto Naskh Arabic','Amiri','Geeza Pro',serif;min-height:1.25em;display:grid;place-items:center;direction:rtl";
-    const sample=document.createElement("button");sample.type="button";sample.textContent=item.example;
-    sample.setAttribute("aria-label",item.name+" örneği "+item.reading);
-    sample.style.cssText="margin-top:5px;min-width:0;max-width:100%;padding:4px 5px;border:1.5px solid #222;border-radius:5px;background:#fff;color:#000;font:clamp(19px,4.3vh,36px)/1.3 'Noto Naskh Arabic','Amiri','Geeza Pro',serif;white-space:nowrap;direction:rtl;cursor:pointer";
-    sample.addEventListener("click",()=>speakText(item.audio));
-    wrap.append(label,glyph,sample);
-    return wrap;
-  }
-  function speakText(value){
+  const data=[
+    {name:"Med harfleri",mark:"ا و ي",examples:["بَا","بُو","بِي"],sounds:["بَا","بُو","بِي"],read:"â, û, î"},
+    {name:"Med",mark:"ٓ",examples:["آ","بَا"],sounds:["آ","بَا"],read:"uzat"},
+    {name:"Şedde",mark:"ّ",examples:["أَبَّ","بَّ"],sounds:["أَبَّ","بَّ"],read:"ebbe"},
+    {name:"Cezm",mark:"ْ",examples:["أَبْ","أَتْ"],sounds:["أَبْ","أَتْ"],read:"eb, et"},
+    {name:"İki ötre",mark:"ٌ",examples:["بٌ"],sounds:["بُنْ"],read:"ün"},
+    {name:"İki üstün",mark:"ً",examples:["بًا"],sounds:["بَنْ"],read:"en"},
+    {name:"Ötre",mark:"ُ",examples:["أُ","بُ"],sounds:["أُ","بُ"],read:"ü, bü"},
+    {name:"Üstün",mark:"َ",examples:["أَ","بَ"],sounds:["أَ","بَ"],read:"e, be"},
+    {name:"İki esre",mark:"ٍ",examples:["بٍ"],sounds:["بِنْ"],read:"in"},
+    {name:"Esre",mark:"ِ",examples:["إِ","بِ"],sounds:["إِ","بِ"],read:"i, bi"}
+  ];
+  const page=document.createElement("div");
+  page.style.cssText="width:100%;min-height:100dvh;background:#fff;color:#000;padding:clamp(12px,3vw,22px);box-sizing:border-box;overflow:auto";
+  const heading=document.createElement("div");
+  heading.textContent="Harekeleri Tanıma";
+  heading.style.cssText="font:700 clamp(20px,5vw,28px)/1.2 Arial,sans-serif;text-align:center;margin:0 0 14px";
+  const sub=document.createElement("div");
+  sub.textContent="İşarete dokun, sesini dinle";
+  sub.style.cssText="font:14px Arial,sans-serif;color:#555;text-align:center;margin-bottom:16px";
+  const grid=document.createElement("div");
+  grid.style.cssText="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch";
+  function speak(text){
     if(!("speechSynthesis" in window))return;
     window.speechSynthesis.cancel();
-    const u=new SpeechSynthesisUtterance(value);u.lang="ar-SA";u.rate=.48;u.pitch=.95;
-    const voice=window.speechSynthesis.getVoices().find(v=>/^ar([_-]|$)/i.test(v.lang));if(voice)u.voice=voice;
-    window.speechSynthesis.speak(u);
+    const utterance=new SpeechSynthesisUtterance(text);
+    utterance.lang="ar-SA";utterance.rate=.48;utterance.pitch=.95;
+    const voice=window.speechSynthesis.getVoices().find(v=>/^ar([_-]|$)/i.test(v.lang));
+    if(voice)utterance.voice=voice;
+    window.speechSynthesis.speak(utterance);
   }
-  heading(left,"Med Harfleri","flex-start");
-  const leftItems=[
-    {name:"Med Harfleri",glyph:"ا و ي",example:"ا و ي",reading:"elif vav ye",audio:"أَلِفْ وَاوْ يَاء"},
-    {name:"Med",glyph:"ٓ",example:"آ",reading:"med",audio:"آ"},
-    {name:"Med",glyph:"ـٰ",example:"هٰذَا",reading:"medli elif",audio:"هَٰذَا"},
-    {name:"Şedde",glyph:"ّ",example:"اَبَّ",reading:"ebbe",audio:"أَبَّ"},
-    {name:"Cezm",glyph:"ْ",example:"اَبْ",reading:"eb",audio:"أَبْ"},
-    {name:"İki ötre",glyph:"ٌ",example:"اٌ",reading:"en",audio:"أُنْ"},
-    {name:"İki üstün",glyph:"ً",example:"اً",reading:"en",audio:"أَنْ"}
-  ];
-  const leftSymbols=document.createElement("div");
-  leftSymbols.style.cssText="height:39%;display:flex;align-items:flex-end;gap:.25vw;padding:0 .3vw 1vh;border-bottom:2px solid #111;box-sizing:border-box";
-  leftItems.forEach((item,i)=>leftSymbols.appendChild(makeItem(item,i===0)));
-  left.appendChild(leftSymbols);
-  const leftFoot=document.createElement("div");leftFoot.textContent="Örneğe dokun, sesini dinle";
-  leftFoot.style.cssText="font:11px Arial,sans-serif;color:#444;text-align:center;padding-top:1.2vh";
-  left.appendChild(leftFoot);
-  heading(right,"Harekeler:","flex-end");
-  const top=document.createElement("div");
-  top.style.cssText="height:39%;display:grid;grid-template-columns:1fr 1fr;align-items:end;border-bottom:2px solid #111;padding:0 .5vw 1vh;box-sizing:border-box";
-  const bottom=document.createElement("div");
-  bottom.style.cssText="height:39%;display:grid;grid-template-columns:1fr 1fr;align-items:start;padding:1vh .5vw 0;box-sizing:border-box";
-  const rightTop=[
-    {name:"Ötre",glyph:"ُ",example:"اُ",reading:"ü",audio:"أُ"},
-    {name:"Üstün",glyph:"َ",example:"اَ",reading:"e",audio:"أَ"}
-  ];
-  const rightBottom=[
-    {name:"İki esre",glyph:"ٍ",example:"اٍ",reading:"in",audio:"إِنْ"},
-    {name:"Esre",glyph:"ِ",example:"اِ",reading:"i",audio:"إِ"}
-  ];
-  rightTop.forEach(item=>top.appendChild(makeItem(item)));
-  rightBottom.forEach(item=>bottom.appendChild(makeItem(item)));
-  right.append(top,bottom);
-  root.append(left,right);
-  document.getElementById("lessonContent").appendChild(root);
+  data.forEach(item=>{
+    const card=document.createElement("section");
+    card.style.cssText="min-width:0;min-height:150px;border:1.5px solid #222;border-radius:13px;background:#fff;padding:9px 7px 10px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;box-sizing:border-box";
+    const title=document.createElement("div");
+    title.textContent=item.name;
+    title.style.cssText="font:700 clamp(12px,3.1vw,16px)/1.2 Arial,sans-serif;text-align:center;min-height:2.2em;display:grid;place-items:center";
+    const mark=document.createElement("div");
+    mark.textContent=item.mark;
+    mark.style.cssText="font:clamp(29px,8vw,43px)/1.25 'Noto Naskh Arabic','Amiri','Geeza Pro',serif;direction:rtl;text-align:center;min-height:1.25em;display:grid;place-items:center";
+    const rule=document.createElement("div");
+    rule.style.cssText="width:88%;height:1.5px;background:#222;margin:5px 0";
+    const examples=document.createElement("div");
+    examples.style.cssText="display:flex;justify-content:center;align-items:center;gap:7px;flex-wrap:wrap;min-height:43px";
+    item.examples.forEach((example,index)=>{
+      const button=document.createElement("button");
+      button.type="button";button.textContent=example;
+      button.setAttribute("aria-label",item.name+" "+item.read);
+      button.style.cssText="border:0;background:transparent;color:#000;padding:1px 3px;font:clamp(23px,6vw,32px)/1.35 'Noto Naskh Arabic','Amiri','Geeza Pro',serif;direction:rtl;cursor:pointer";
+      button.addEventListener("click",()=>speak(item.sounds[index]||item.sounds[0]));
+      examples.appendChild(button);
+    });
+    const reading=document.createElement("div");
+    reading.textContent=item.read;
+    reading.style.cssText="font:600 13px Arial,sans-serif;color:#333;text-align:center;margin-top:3px";
+    card.append(title,mark,rule,examples,reading);
+    grid.appendChild(card);
+  });
+  page.append(heading,sub,grid);
+  document.getElementById("lessonContent").appendChild(page);
 }
 function renderLetters(){const idx=Math.min(progress.letterIndex??0,letters.length-1);const [g]=letters[idx];const card=document.createElement("button");card.type="button";card.className="practicecard";card.style.cssText="width:100%;height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:80vh;border:0;background:#fff;display:grid;place-items:center;margin:0;padding:0;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none";card.setAttribute("aria-label","Arabic letter");card.innerHTML='<div class="practiceglyph" dir="rtl">'+g+'</div>';card.onclick=()=>speakArabic(g);document.getElementById("lessonContent").appendChild(card);let startX=0,startY=0;card.addEventListener("touchstart",e=>{startX=e.changedTouches[0].clientX;startY=e.changedTouches[0].clientY},{passive:true});card.addEventListener("touchmove",e=>{e.preventDefault()},{passive:false});card.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.15){if(dx<0)moveLetter(1);else moveLetter(-1)}},{passive:true});}
 function moveLetter(step){const idx=Math.min(progress.letterIndex??0,letters.length-1),next=idx+step;if(next<0)return;if(next>=letters.length){progress.done=[...new Set([...progress.done,0])];progress.letterIndex=0;save();history.back();return}progress.letterIndex=next;localStorage.setItem(KEY,JSON.stringify(progress));openStage(0,false)}
