@@ -60,7 +60,7 @@ const stages=[
 {title:"Ortada gelen harfler",desc:"",notice:"",kind:"middle"},
 {title:"Sonda gelen harfler",desc:"",notice:"",kind:"end"},
 {title:"Harfleri birleştirme",desc:"",notice:"",kind:"combine"},
-{title:"Rabbenâ âtinâ duası",desc:"",notice:"",kind:"dua"},
+{title:"رَبَّنَا آتِنَا",desc:"",notice:"",kind:"dua"},
 ]
 const KEY="ummi-progress-v2";let progress=loadProgress(),activeStage=0,questionIndex=0,practiceMode="letters";
 function loadProgress(){try{const p=JSON.parse(localStorage.getItem(KEY))||{done:[],letters:[],letterIndex:0,vowelIndex:0};if(Array.isArray(p.done))p.done=p.done.filter(n=>Number.isInteger(n)&&n>=0&&n<stages.length);return p}catch{return{done:[],letters:[],letterIndex:0,vowelIndex:0}}}
@@ -278,12 +278,12 @@ function moveCombinePage(step){
 const duaSyllables=[
 "رَبْ","بَ","نَا",
 "آ","تِ","نَا",
-"فِي","دُ","نْيَا",
+"فِي","دُّنْ","يَا",
 "حَ","سَ","نَ","ةً",
 "وَ","فِلْ","آ","خِ","رَ","تِ",
 "حَ","سَ","نَ","ةً",
 "وَ","قِ","نَا",
-"عَ","ذَا","بَ","نْ","نَا","رِ"
+"عَ","ذَا","بَنْ","نَا","رِ"
 ];
 function renderDua(){
   const idx=Math.max(0,Math.min(progress.duaIndex??0,duaSyllables.length-1));
