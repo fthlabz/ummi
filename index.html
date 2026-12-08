@@ -240,7 +240,7 @@ function renderLetters(){const idx=Math.min(progress.letterIndex??0,letters.leng
 function moveLetter(step){const idx=Math.min(progress.letterIndex??0,letters.length-1),next=idx+step;if(next<0)return;if(next>=letters.length){progress.done=[...new Set([...progress.done,0])];progress.letterIndex=0;save();history.back();return}progress.letterIndex=next;localStorage.setItem(KEY,JSON.stringify(progress));openStage(0,false)}
 function renderVowels(){const idx=Math.min(progress.vowelIndex??0,letters.length-1);const [g]=letters[idx];const card=document.createElement("button");card.type="button";card.className="practicecard";card.style.cssText="width:100%;height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:80vh;border:0;background:#fff;display:grid;place-items:center;margin:0;padding:0;touch-action:manipulation";card.innerHTML='<div class="practiceglyph" dir="rtl" style="font-size:clamp(76px,24vw,150px)">'+g+'َ　'+g+'ِ　'+g+'ُ</div>';card.onclick=()=>{if(!("speechSynthesis"in window))return;window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(g+"َ، "+g+"ِ، "+g+"ُ");u.lang="ar-SA";u.rate=0.48;window.speechSynthesis.speak(u)};document.getElementById("lessonContent").appendChild(card);let sx=0,sy=0;card.addEventListener("touchstart",e=>{sx=e.changedTouches[0].clientX;sy=e.changedTouches[0].clientY},{passive:true});card.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)){const next=idx+(dx<0?1:-1);if(next<0)return;if(next>=letters.length){progress.done=[...new Set([...progress.done,1])];progress.vowelIndex=0;save();history.back();return}progress.vowelIndex=next;localStorage.setItem(KEY,JSON.stringify(progress));openStage(1,false)}else if(dy>85&&dy>Math.abs(dx)){history.back()}},{passive:true});}
 function renderCombine(){
-  const patterns=[2,3,5,6,7,8,9,10].flatMap(count=>[
+  const patterns=[2,3,5].flatMap(count=>[
     {count,mark:"َ"},{count,mark:"ِ"},{count,mark:"ُ"}
   ]);
   const idx=Math.max(0,Math.min(progress.combineIndex??0,patterns.length-1));
@@ -251,7 +251,7 @@ function renderCombine(){
   page.setAttribute("aria-label","Birleştirme okuma alıştırması");
   page.style.cssText="width:100%;height:100dvh;min-height:100dvh;border:0;border-radius:0;background:#fff;color:#000;display:grid;place-items:center;margin:0;padding:0;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none";
   const symbol=document.createElement("span");symbol.className="practiceglyph";symbol.dir="rtl";
-  symbol.textContent=glyph;symbol.style.cssText="font-size:clamp(105px,35vw,210px);line-height:1.8;white-space:nowrap;color:#000";
+  symbol.textContent=glyph;symbol.style.cssText="font-size:clamp(72px,22vw,100px);line-height:1.8;white-space:nowrap;color:#000;max-width:94vw";
   page.appendChild(symbol);
   document.getElementById("lessonContent").appendChild(page);
   let startX=0,startY=0;
@@ -275,7 +275,7 @@ function renderCombineNext(){
   page.className="practicecard";
   page.style.cssText="width:100%;height:100dvh;min-height:100dvh;background:#fff;color:#000;display:grid;place-items:center;margin:0;padding:0;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none";
   const symbol=document.createElement("span");symbol.className="practiceglyph";symbol.dir="rtl";
-  symbol.textContent=glyph;symbol.style.cssText="font-size:clamp(105px,35vw,210px);line-height:1.8;white-space:nowrap;color:#000";
+  symbol.textContent=glyph;symbol.style.cssText="font-size:clamp(72px,22vw,100px);line-height:1.8;white-space:nowrap;color:#000;max-width:94vw";
   page.appendChild(symbol);document.getElementById("lessonContent").appendChild(page);
   let startX=0,startY=0;
   page.addEventListener("touchstart",e=>{startX=e.changedTouches[0].clientX;startY=e.changedTouches[0].clientY},{passive:true});
@@ -290,7 +290,7 @@ function moveCombineNextPage(step){
   progress.combineNextIndex=target;localStorage.setItem(KEY,JSON.stringify(progress));openStage(5,false);
 }
 function moveCombinePage(step){
-  const total=24,target=(progress.combineIndex??0)+step;
+  const total=9,target=(progress.combineIndex??0)+step;
   if(target<0)return;
   if(target>=total){progress.done=[...new Set([...(progress.done||[]),4])];progress.combineIndex=0;save();history.back();return}
   progress.combineIndex=target;localStorage.setItem(KEY,JSON.stringify(progress));openStage(4,false);
