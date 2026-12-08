@@ -87,10 +87,8 @@ function renderHarakat(){
     {mark:"ٌ",sound:"اُنْ",position:"above"},
     {mark:"ْ",sound:"اَبْ",position:"above"},
     {mark:"ّ",sound:"اَبَّ",position:"above"},
-    {mark:"َٓ",sound:"آآآآ",position:"above"},
-    {mark:"ِٓ",sound:"إِيِيِي",position:"below"},
-    {mark:"ُٓ",sound:"أُوُوُو",position:"above"},
-    {mark:"ا و ي",sound:"آآآ إِيِي أُوُو",position:"above"}
+    {mark:"ٓ",sound:"اااا",position:"above"},
+    {mark:"ا و ي",sound:"ااا اِيِي اُوُو",position:"above"}
   ];
   const page=document.createElement("div");
   page.className="harakat-page";
@@ -110,19 +108,20 @@ function renderHarakat(){
     window.speechSynthesis.speak(utterance);
   }
   data.forEach(item=>{
-    const card=document.createElement("section");
-    card.style.cssText="direction:rtl;min-width:0;min-height:175px;border:1.5px solid #222;border-radius:13px;background:#fff;padding:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box";
+    const card=document.createElement("button");
+    card.type="button";
+    card.setAttribute("aria-label","Harekeyi dinle");
+    card.style.cssText="direction:rtl;appearance:none;-webkit-appearance:none;display:flex;position:relative;min-width:0;min-height:175px;overflow:hidden;border:1.5px solid #222;border-radius:13px;background:#fff;color:#000;padding:8px;align-items:center;justify-content:center;box-sizing:border-box;cursor:pointer";
     const stage=document.createElement("div");
-    stage.style.cssText="position:relative;width:100%;height:125px;flex:none";
+    stage.style.cssText="position:relative;width:100%;height:125px;min-width:0;display:flex;align-items:center;justify-content:center;overflow:hidden";
     const rule=document.createElement("div");
-    rule.style.cssText="position:absolute;left:7%;right:7%;top:50%;height:2px;background:#222;transform:translateY(-50%)";
-    const mark=document.createElement("button");
-    mark.type="button";mark.textContent=item.mark;
-    mark.setAttribute("aria-label","Harekeyi dinle");
-    mark.style.cssText="position:absolute;left:50%;transform:translateX(-50%);"+(item.position==="below"?"top:53%;":"bottom:53%;")+"border:0;background:transparent;padding:0;color:#000;cursor:pointer;font:68px/1.25 'Noto Naskh Arabic','Amiri','Geeza Pro',serif;direction:rtl;white-space:nowrap";
-    mark.addEventListener("click",()=>speak(item.sound));
+    rule.style.cssText="position:absolute;left:5%;right:5%;top:50%;height:2px;background:#222;transform:translateY(-50%)";
+    const mark=document.createElement("span");
+    mark.textContent=item.mark;
+    mark.style.cssText="position:absolute;left:50%;top:"+(item.position==="below"?"50%":"0")+";transform:translateX(-50%);max-width:94%;overflow:hidden;text-overflow:clip;white-space:nowrap;color:#000;font:68px/1.35 'Noto Naskh Arabic','Amiri','Geeza Pro',serif;direction:rtl;text-align:center;pointer-events:none";
     stage.append(rule,mark);
     card.appendChild(stage);
+    card.addEventListener("click",()=>speak(item.sound));
     grid.appendChild(card);
   });
   page.append(heading,grid);
