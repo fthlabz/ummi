@@ -115,13 +115,19 @@ function middleLetterShape(g){
   return "ـ"+g+"ـ";
 }
 function renderMiddleForms(){
-  const idx=Math.max(0,Math.min(progress.middleIndex??0,letters.length-1));
-  const [g,name]=letters[idx];
-  const glyph=middleLetterShape(g);
+  const marks=["َ","ِ","ُ"];
+  const markNames=["Üstün","Esre","Ötre"];
+  const total=letters.length*marks.length;
+  const pageIndex=Math.max(0,Math.min(progress.middleFormsIndex??0,total-1));
+  const letterIndex=Math.floor(pageIndex/3);
+  const vowelIndex=pageIndex%3;
+  const [g,name]=letters[letterIndex];
+  const base=middleLetterShape(g);
+  const glyph=base.slice(0,base.length-(base.endsWith("ـ")?1:0))+marks[vowelIndex]+(base.endsWith("ـ")?"ـ":"");
   const page=document.createElement("button");
   page.type="button";
   page.className="practicecard";
-  page.setAttribute("aria-label",name+" ortada gelen şekli");
+  page.setAttribute("aria-label",name+" ortada gelen şekli "+markNames[vowelIndex]);
   page.style.cssText="width:100%;height:100dvh;min-height:100dvh;border:0;border-radius:0;background:#fff;color:#000;display:grid;place-items:center;margin:0;padding:0;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none";
   const symbol=document.createElement("span");
   symbol.className="practiceglyph";
@@ -129,7 +135,7 @@ function renderMiddleForms(){
   symbol.textContent=glyph;
   symbol.style.cssText="font-size:clamp(170px,54vw,300px);line-height:1.5;color:#000";
   page.appendChild(symbol);
-  page.addEventListener("click",()=>speakArabic(g));
+  page.addEventListener("click",()=>speakSyllable(glyph));
   document.getElementById("lessonContent").appendChild(page);
   let startX=0,startY=0;
   page.addEventListener("touchstart",e=>{startX=e.changedTouches[0].clientX;startY=e.changedTouches[0].clientY},{passive:true});
@@ -140,16 +146,17 @@ function renderMiddleForms(){
   },{passive:true});
 }
 function moveMiddlePage(step){
-  const target=(progress.middleIndex??0)+step;
+  const total=letters.length*3;
+  const target=(progress.middleFormsIndex??0)+step;
   if(target<0)return;
-  if(target>=letters.length){
+  if(target>=total){
     progress.done=[...new Set([...(progress.done||[]),2])];
-    progress.middleIndex=0;
+    progress.middleFormsIndex=0;
     save();
     history.back();
     return;
   }
-  progress.middleIndex=target;
+  progress.middleFormsIndex=target;
   localStorage.setItem(KEY,JSON.stringify(progress));
   openStage(2,false);
 }
