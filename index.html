@@ -59,13 +59,14 @@ const stages=[
 {title:"Ortada gelen harfler",desc:"",notice:"",kind:"middle"},
 {title:"Sonda gelen harfler",desc:"",notice:"",kind:"end"},
 {title:"Harfleri birleştirme",desc:"",notice:"",kind:"combine"},
+{title:"Rabbenâ âtinâ duası",desc:"",notice:"",kind:"dua"},
 ]
 const KEY="ummi-progress-v2";let progress=loadProgress(),activeStage=0,questionIndex=0,practiceMode="letters";
 function loadProgress(){try{const p=JSON.parse(localStorage.getItem(KEY))||{done:[],letters:[],letterIndex:0,vowelIndex:0};if(Array.isArray(p.done))p.done=p.done.filter(n=>Number.isInteger(n)&&n>=0&&n<stages.length);return p}catch{return{done:[],letters:[],letterIndex:0,vowelIndex:0}}}
 function save(){localStorage.setItem(KEY,JSON.stringify(progress));renderHome()}
 function show(id){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));document.getElementById(id).classList.add("active");document.body.classList.toggle("learning-only",id==="lessonView"&&(activeStage===0||stages[activeStage]?.kind==="forms"||stages[activeStage]?.kind==="middle"||stages[activeStage]?.kind==="end"||stages[activeStage]?.kind==="combine"));window.scrollTo(0,0)}
 function renderHome(){const i=stages.findIndex((x,n)=>!progress.done.includes(n));const current=i<0?stages.length-1:i;const list=document.getElementById("stageList");list.innerHTML="";stages.forEach((stage,n)=>{const b=document.createElement("button");b.className="stage"+(n===current?" current":"")+(n>current?" locked":"");b.disabled=false;b.innerHTML='<span class="num">'+(n+1)+'</span><span class="stagecopy"><strong>'+stage.title+'</strong></span><span class="stageend">'+(progress.done.includes(n)?"✓":n===current?"›":"")+'</span>';b.addEventListener("click",()=>openStage(n));list.appendChild(b)});document.querySelector(".sectionhead h2").textContent="Dersler";document.querySelector(".sectionhead small").textContent="";document.querySelector(".hero").style.display="none";document.querySelector("header .eyebrow").style.display="none";document.getElementById("overallText").textContent=progress.done.length+" / "+stages.length;document.getElementById("overallBar").style.width=(progress.done.length/stages.length*100)+"%"}
-function openStage(i,addHistory=true){activeStage=i;const s=stages[i];if(addHistory)history.pushState({lesson:true},"","#ders");document.body.classList.toggle("learning-only",i===0||s.kind==="forms"||s.kind==="middle"||s.kind==="end"||s.kind==="combine");document.body.classList.remove("harakat-scroll");document.getElementById("lessonEyebrow").textContent="";document.getElementById("lessonTitle").textContent="";document.getElementById("lessonDesc").textContent="";document.getElementById("lessonNotice").textContent="";document.getElementById("lessonNotice").style.display=i===0?"none":"";document.querySelector("#lessonView .back").style.display="none";document.querySelector("#lessonView .lessonhead").style.display="none";document.getElementById("completeBtn").textContent=progress.done.includes(i)?"Tamamlandı ✓":"Bu aşamayı tamamla";document.getElementById("completeBtn").disabled=progress.done.includes(i);document.getElementById("lessonContent").innerHTML="";if(s.kind==="letters")renderLetters();else if(s.kind==="forms")renderForms();else if(s.kind==="middle")renderMiddleForms();else if(s.kind==="end")renderEndForms();else if(s.kind==="vowels")renderVowels();else if(s.kind==="combine")renderCombine();else document.getElementById("lessonContent").innerHTML='<div class="notice">Bu dersin ayrıntılı örnekleri, paylaşılan cüzün sayfa sırası esas alınarak eklenecek.</div>';document.getElementById("practiceBtn").style.display=(s.kind==="later"||s.kind==="combine"||s.kind==="letters"||s.kind==="vowels"||s.kind==="forms"||s.kind==="middle"||s.kind==="end"||s.kind==="combine")?"none":"block";document.getElementById("completeBtn").style.display=(s.kind==="later"||s.kind==="letters"||s.kind==="vowels"||s.kind==="forms"||s.kind==="middle"||s.kind==="end"||s.kind==="combine")?"none":"block";show("lessonView")}
+function openStage(i,addHistory=true){activeStage=i;const s=stages[i];if(addHistory)history.pushState({lesson:true},"","#ders");document.body.classList.toggle("learning-only",i===0||s.kind==="forms"||s.kind==="middle"||s.kind==="end"||s.kind==="combine"||s.kind==="dua");document.body.classList.remove("harakat-scroll");document.getElementById("lessonEyebrow").textContent="";document.getElementById("lessonTitle").textContent="";document.getElementById("lessonDesc").textContent="";document.getElementById("lessonNotice").textContent="";document.getElementById("lessonNotice").style.display=i===0?"none":"";document.querySelector("#lessonView .back").style.display="none";document.querySelector("#lessonView .lessonhead").style.display="none";document.getElementById("completeBtn").textContent=progress.done.includes(i)?"Tamamlandı ✓":"Bu aşamayı tamamla";document.getElementById("completeBtn").disabled=progress.done.includes(i);document.getElementById("lessonContent").innerHTML="";if(s.kind==="letters")renderLetters();else if(s.kind==="forms")renderForms();else if(s.kind==="middle")renderMiddleForms();else if(s.kind==="end")renderEndForms();else if(s.kind==="vowels")renderVowels();else if(s.kind==="combine")renderCombine();else if(s.kind==="dua")renderDua();else document.getElementById("lessonContent").innerHTML='<div class="notice">Bu dersin ayrıntılı örnekleri, paylaşılan cüzün sayfa sırası esas alınarak eklenecek.</div>';document.getElementById("practiceBtn").style.display=(s.kind==="later"||s.kind==="combine"||s.kind==="letters"||s.kind==="vowels"||s.kind==="forms"||s.kind==="middle"||s.kind==="end"||s.kind==="combine"||s.kind==="dua")?"none":"block";document.getElementById("completeBtn").style.display=(s.kind==="later"||s.kind==="letters"||s.kind==="vowels"||s.kind==="forms"||s.kind==="middle"||s.kind==="end"||s.kind==="combine")?"none":"block";show("lessonView")}
 let speechRun=0;function speakArabic(g){if(!("speechSynthesis" in window))return;const run=++speechRun;window.speechSynthesis.cancel();const word=g==="ل"?"لَامْ":g==="لا"?"لَامْ أَلِفْ":(arabicLetterNames[g]||g);const u=new SpeechSynthesisUtterance(word);u.lang="ar-SA";u.rate=0.42;u.pitch=0.9;const v=window.speechSynthesis.getVoices().find(x=>/^ar([_-]|$)/i.test(x.lang));if(v)u.voice=v;u.onend=()=>{if(run!==speechRun)return};window.speechSynthesis.speak(u)}
 const arabicLetterNames={"ا":"أَلِف","ب":"بَاء","ت":"تَاء","ث":"ثَاء","ج":"جِيم","ح":"حَاء","خ":"خَاء","د":"دَال","ذ":"ذَال","ر":"رَاء","ز":"زَاي","س":"سِين","ش":"شِين","ص":"صَاد","ض":"ضَاد","ط":"طَاء","ظ":"ظَاء","ع":"عَيْن","غ":"غَيْن","ف":"فَاء","ق":"قَاف","ل":"لَام","م":"مِيم","ن":"نُون","و":"وَاو","ه":"هَاء","لا":"لَام أَلِف","ي":"يَاء"};
 const harakat=[
@@ -272,6 +273,36 @@ function moveCombinePage(step){
   if(target<0)return;
   if(target>=total){progress.done=[...new Set([...(progress.done||[]),4])];progress.combineIndex=0;save();history.back();return}
   progress.combineIndex=target;localStorage.setItem(KEY,JSON.stringify(progress));openStage(4,false);
+}
+const duaSyllables=[
+"رَبْ","بَ","نَا",
+"آ","تِ","نَا",
+"فِي","دُّنْ","يَا",
+"حَ","سَ","نَ","ةً",
+"وَ","فِلْ","آ","خِ","رَ","تِ",
+"حَ","سَ","نَ","ةً",
+"وَ","قِ","نَا",
+"عَ","ذَا","بَنْ","نَّار"
+];
+function renderDua(){
+  const idx=Math.max(0,Math.min(progress.duaIndex??0,duaSyllables.length-1));
+  const page=document.createElement("div");
+  page.className="practicecard";
+  page.style.cssText="width:100%;height:100dvh;min-height:100dvh;box-sizing:border-box;background:#fff;color:#000;display:grid;place-items:center;margin:0;padding:16px;overflow:hidden;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none";
+  const symbol=document.createElement("span");symbol.className="practiceglyph";symbol.dir="rtl";
+  symbol.textContent=duaSyllables[idx];
+  symbol.style.cssText="display:block;max-width:94vw;font-size:clamp(82px,27vw,150px);line-height:1.8;white-space:nowrap;color:#000;text-align:center";
+  page.appendChild(symbol);document.getElementById("lessonContent").appendChild(page);
+  let startX=0,startY=0;
+  page.addEventListener("touchstart",e=>{startX=e.changedTouches[0].clientX;startY=e.changedTouches[0].clientY},{passive:true});
+  page.addEventListener("touchmove",e=>e.preventDefault(),{passive:false});
+  page.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.15)moveDuaPage(dx<0?1:-1)},{passive:true});
+}
+function moveDuaPage(step){
+  const target=(progress.duaIndex??0)+step;
+  if(target<0)return;
+  if(target>=duaSyllables.length){progress.done=[...new Set([...(progress.done||[]),5])];progress.duaIndex=0;save();history.back();return}
+  progress.duaIndex=target;localStorage.setItem(KEY,JSON.stringify(progress));openStage(5,false);
 }
 function startPractice(){practiceMode=activeStage===0?"letters":"vowels";questionIndex=0;document.getElementById("practiceTitle").textContent=practiceMode==="letters"?"Harfleri tanı":"Harekeyi tanı";document.getElementById("practiceDesc").textContent=practiceMode==="letters"?"Gördüğün harfin adını seç.":"Harekenin okunuşunu seç.";show("practiceView");nextQuestion()}
 function nextQuestion(){const item=letters[Math.floor(Math.random()*letters.length)];const marks=practiceMode==="letters"?[""]:["َ","ِ","ُ"];const mark=marks[Math.floor(Math.random()*marks.length)];document.getElementById("questionGlyph").textContent=item[0]+mark;document.getElementById("questionName").textContent="";document.getElementById("questionHint").textContent="";document.getElementById("feedback").textContent="";const correct=practiceMode==="letters"?item[1]:({ "َ":"e","ِ":"i","ُ":"ü"}[mark]);const opts=practiceMode==="letters"?[correct,...letters.filter(x=>x[1]!==correct).sort(()=>Math.random()-.5).slice(0,3).map(x=>x[1])]:[correct,...["e","i","ü"].filter(x=>x!==correct)];opts.sort(()=>Math.random()-.5);const box=document.getElementById("choiceList");box.innerHTML="";opts.forEach(o=>{const b=document.createElement("button");b.className="choice";b.textContent=o;b.addEventListener("click",()=>{box.querySelectorAll("button").forEach(x=>x.disabled=true);if(o===correct){b.classList.add("correct");document.getElementById("feedback").textContent="Doğru. Güzel ilerliyorsun."}else{b.classList.add("wrong");document.getElementById("feedback").textContent="Doğru cevap: "+correct}});box.appendChild(b)})}
