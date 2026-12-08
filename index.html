@@ -276,18 +276,17 @@ function moveCombinePage(step){
   progress.combineIndex=target;localStorage.setItem(KEY,JSON.stringify(progress));openStage(4,false);
 }
 const duaSyllables=[
- // رَبَّنَا آتِنَا
- "رَبْ","بَ","نَا",
- "آ","تِ","نَا",
- // فِي الدُّنْيَا حَسَنَةً
- "فِي","دُّنْ","يَا",
- "حَ","سَ","نَ","ةً",
- // وَفِي الْآخِرَةِ حَسَنَةً
- "وَ","فِي","الْآ","خِ","رَ","ةِ",
- "حَ","سَ","نَ","ةً",
- // وَقِنَا عَذَابَ النَّارِ
- "وَ","قِ","نَا",
- "عَ","ذَا","بَ","نَّا","رِ"
+ "رَبَّنَا",
+ "آتِنَا",
+ "فِي",
+ "الدُّنْيَا",
+ "حَسَنَةً",
+ "وَفِي",
+ "الْآخِرَةِ",
+ "حَسَنَةً",
+ "وَقِنَا",
+ "عَذَابَ",
+ "النَّارِ"
  ];
 function renderDua(){
   const idx=Math.max(0,Math.min(progress.duaIndex??0,duaSyllables.length-1));
