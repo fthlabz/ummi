@@ -99,6 +99,7 @@ document.getElementById("prev").onclick=()=>{if(pos>0){pos--;renderCard()}};
 document.getElementById("next").onclick=()=>{if(pos<queue.length-1){pos++;renderCard()}else{lesson.classList.remove("active");document.body.classList.remove("lesson-open")}};
 let sx=0,sy=0;stage.addEventListener("touchstart",e=>{sx=e.changedTouches[0].clientX;sy=e.changedTouches[0].clientY},{passive:true});stage.addEventListener("touchmove",e=>e.preventDefault(),{passive:false});stage.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.2){if(dx<0&&pos<queue.length-1){pos++;renderCard()}else if(dx>0&&pos>0){pos--;renderCard()}}},{passive:true});stage.addEventListener("click",()=>{const item=queue[pos];if(item&&item.say)speak(item.say)});
 renderLists();
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}))}
 </script>
 </body>
 </html>
